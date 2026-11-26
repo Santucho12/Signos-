@@ -376,8 +376,17 @@ html:not(#sgns):not(#sgnsb) body.sgns-drop-cat:not(#sgns):not(#sgnsb) .js-produc
         <style>
         html body #sgns-bf-nombre.sgns-drop-cabecera__nombre { --p: .012em; font-family: 'Archivo Black', 'Arial Black', sans-serif !important; font-weight: 400 !important; font-style: normal !important; text-transform: uppercase !important; letter-spacing: -.01em !important; line-height: 1 !important; color: #fff !important; -webkit-text-fill-color: #fff !important; white-space: nowrap;
             text-shadow: calc(var(--p) * -1) var(--p) 0 #ff2a2a, calc(var(--p) * -2) calc(var(--p) * 2) 0 #f20000, calc(var(--p) * -3) calc(var(--p) * 3) 0 #E60000, calc(var(--p) * -4) calc(var(--p) * 4) 0 #E60000, calc(var(--p) * -5) calc(var(--p) * 5) 0 #d60000, calc(var(--p) * -6) calc(var(--p) * 6) 0 #c40000, calc(var(--p) * -7) calc(var(--p) * 7) 0 #a30000, calc(var(--p) * -8) calc(var(--p) * 8) 0 #7a0000 !important; }
-        /* Celular: un poco más chico para que BLACK SGNS entre en una sola fila */
-        @media (max-width: 767px) { html body #sgns-bf-nombre.sgns-drop-cabecera__nombre { font-size: calc(10.4vw - 4px) !important; } }
+        /* Celular: BLACK SGNS a la izquierda y el botón Filtrar a la derecha, en la misma línea y centrados a la misma altura.
+           El título se achica (f = clamp(26px, 8vw - 2px, 36px)) y la barra del filtro (sección de abajo, fondo transparente
+           para no tapar el título) sube hasta esa línea: con el título 32px más abajo del borde de su sección, 14px + 2px de aire
+           abajo y la barra con 15px de relleno y el botón de 34px, centrar uno con otro da un margen de -46px - f/2.
+           La barra no queda fija al bajar (el tema la fuerza a position: relative), así que el margen no rompe nada */
+        @media (max-width: 767px) {
+            html body #sgns-bf-nombre.sgns-drop-cabecera__nombre { font-size: clamp(26px, 8vw - 2px, 36px) !important; }
+            html:not(#sgns):not(#sgnsb) body.sgns-drop-cat:not(#sgns):not(#sgnsb) .js-category-controls { margin-top: calc(-46px - clamp(13px, 4vw - 1px, 18px)) !important; }
+            html:not(#sgns):not(#sgnsb) body.sgns-drop-cat:not(#sgns):not(#sgnsb) .js-category-controls:not(.is-sticky), html:not(#sgns):not(#sgnsb) body.sgns-drop-cat:not(#sgns):not(#sgnsb) .js-category-controls-prev { background: transparent !important; }
+            html:not(#sgns):not(#sgnsb) body.sgns-drop-cat:not(#sgns):not(#sgnsb) .js-modal-open.btn-default.btn-medium.form-select.sgns-filter-btn { height: 34px !important; min-height: 0 !important; padding: 8px 13px 8px 11px !important; font-size: 12px !important; line-height: 18px !important; }
+        }
         </style>
         {% elseif es_cyber %}
         {# CYBER SGNS: el nombre como cartel de neón (solo borde), CYBER en cian y SGNS en rosa, en una sola fila #}
