@@ -70,7 +70,7 @@ html:not(.sgns-island-scrolled) body.sgns-drop-cat .sgns-island-logo img { filte
   .sgns-bf__sale--1 { top: 7%; translate: 0 0; }
   .sgns-bf__sale--2 { display: block; top: 50%; translate: 0 -50%; }
   .sgns-bf__sale--3 { display: block; bottom: 7%; translate: 0 0; }
-  #sgns-bf-portada .sgns-bf__pista span { font-size: 28cqh !important; }
+  #sgns-bf-portada .sgns-bf__pista span { font-size: 24cqh !important; }
       #sgns-bf-portada .sgns-bf__firma { font-size: 9px !important; letter-spacing: .16em !important; }
   #sgns-bf-portada .sgns-bf__firma--izq { left: 5cqw; }
   #sgns-bf-portada .sgns-bf__firma--der { right: 5cqw; }
