@@ -364,7 +364,7 @@ html:not(#sgns):not(#sgnsb) body.sgns-drop-cat:not(#sgns):not(#sgnsb) .js-produc
 /* Lo que te ahorrás (lo agrega el script de abajo): en su propia línea, debajo del precio. El bloque ordena sus partes con
    order (antes 1, precio 2, cuotas 4, transferencia 5): el ahorro va en el 3 */
 html:not(#sgns):not(#sgnsb) body.sgns-drop-cat:not(#sgns):not(#sgnsb) .js-product-table .sgns-precio .sgns-precio__ahorro { order: 3; flex: 0 0 100%; width: 100%; margin: 10px 0 0; font-family: 'Archivo Black', 'Arial Black', sans-serif !important; font-weight: 400 !important; font-size: 12px !important; line-height: 1.2 !important; letter-spacing: .06em !important; text-transform: uppercase !important; color: #ff4d4d !important; -webkit-text-fill-color: #ff4d4d !important; }
-html:not(#sgns):not(#sgnsb) body.sgns-drop-cat:not(#sgns):not(#sgnsb) .js-product-table .sgns-precio .sgns-precio__ahorro b { font: inherit !important; color: #fff !important; -webkit-text-fill-color: #fff !important; }
+html:not(#sgns):not(#sgnsb) body.sgns-drop-cat:not(#sgns):not(#sgnsb) .js-product-table .sgns-precio .sgns-precio__ahorro b { font: inherit !important; color: inherit !important; -webkit-text-fill-color: inherit !important; }
 @media (max-width: 767px) { html:not(#sgns):not(#sgnsb) body.sgns-drop-cat:not(#sgns):not(#sgnsb) .js-product-table .sgns-precio .sgns-precio__ahorro { font-size: 10.5px !important; margin-top: 8px; } }
 </style>
 <script>
