@@ -361,7 +361,44 @@ html:not(#sgns):not(#sgnsb) body.sgns-drop-cat:not(#sgns):not(#sgnsb) .js-produc
 @media (prefers-reduced-motion: reduce) {
   html:not(#sgns):not(#sgnsb) body.sgns-drop-cat:not(#sgns):not(#sgnsb) .js-product-table .js-item-product:hover { translate: none; }
 }
+/* Lo que te ahorrás (lo agrega el script de abajo): en su propia línea, debajo del precio. El bloque ordena sus partes con
+   order (antes 1, precio 2, cuotas 4, transferencia 5): el ahorro va en el 3 */
+html:not(#sgns):not(#sgnsb) body.sgns-drop-cat:not(#sgns):not(#sgnsb) .js-product-table .sgns-precio .sgns-precio__ahorro { order: 3; flex: 0 0 100%; width: 100%; margin: 10px 0 0; font-family: 'Archivo Black', 'Arial Black', sans-serif !important; font-weight: 400 !important; font-size: 12px !important; line-height: 1.2 !important; letter-spacing: .06em !important; text-transform: uppercase !important; color: #ff4d4d !important; -webkit-text-fill-color: #ff4d4d !important; }
+html:not(#sgns):not(#sgnsb) body.sgns-drop-cat:not(#sgns):not(#sgnsb) .js-product-table .sgns-precio .sgns-precio__ahorro b { font: inherit !important; color: #fff !important; -webkit-text-fill-color: #fff !important; }
+@media (max-width: 767px) { html:not(#sgns):not(#sgnsb) body.sgns-drop-cat:not(#sgns):not(#sgnsb) .js-product-table .sgns-precio .sgns-precio__ahorro { font-size: 10.5px !important; margin-top: 8px; } }
 </style>
+<script>
+/* BLACK SGNS: "Te ahorrás $X" en cada tarjeta con precio anterior. El precio actual viene en centavos (data-product-price) y el
+   anterior como texto ("$38.000"): la diferencia se escribe debajo del precio. Se vuelve a pasar cuando se cargan más productos
+   (Cargar más, filtros), y no se repite en una tarjeta que ya lo tiene */
+(function() {
+    function numero(texto) {
+        var limpio = String(texto || '').replace(/[^\d,]/g, '').replace(',', '.');
+        var n = parseFloat(limpio);
+        return isNaN(n) ? 0 : n;
+    }
+    function marcar() {
+        document.querySelectorAll('.js-product-table .sgns-precio').forEach(function(caja) {
+            if (caja.querySelector('.sgns-precio__ahorro')) { return; }
+            var antes = caja.querySelector('.sgns-precio__antes');
+            var actual = caja.querySelector('.sgns-precio__actual');
+            if (!antes || !actual || antes.style.display === 'none') { return; }
+            var precio = parseInt(actual.getAttribute('data-product-price'), 10) / 100;
+            var ahorro = Math.round(numero(antes.textContent) - precio);
+            if (!(ahorro > 0)) { return; }
+            var linea = document.createElement('div');
+            linea.className = 'sgns-precio__ahorro';
+            linea.innerHTML = 'Te ahorrás <b>$' + ahorro.toLocaleString('es-AR') + '</b>';
+            actual.insertAdjacentElement('afterend', linea);
+        });
+    }
+    marcar();
+    document.addEventListener('DOMContentLoaded', marcar);
+    var tabla = document.querySelector('.js-product-table');
+    if (tabla && 'MutationObserver' in window) { new MutationObserver(marcar).observe(tabla, { childList: true, subtree: true }); }
+    else { setInterval(marcar, 1500); }
+})();
+</script>
 {% endif %}
 {% set cinta_1 = portada_bf ? 'BLACK SGNS' : (es_cyber ? 'CYBER SALE' : 'Edición limitada') %}
 {% set cinta_2 = portada_bf ? 'Hasta ' ~ bf_hasta ~ '% OFF' : (es_cyber ? '2 al 4 de noviembre' : 'Desde China') %}
