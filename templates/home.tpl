@@ -302,23 +302,20 @@
                     </span>
                 </a>
 
-                {# Botón BERMUDAS NEW (en lugar de Promociones): lleva directo a la categoría de bermudas. Mismo estilo y lugar
-                   que tenía Promociones (las reglas de .sgns-hero-btn--linea de abajo) #}
-                <a href="/bermudas/" class="sgns-hero-btn sgns-hero-btn--linea">Bermudas New</a>
-
-                {# Botón SAQUEO: abajo y en el medio de Drops y Bermudas. Bloqueado (candado y cuenta regresiva "Se activa en") hasta el
-                   viernes 13/11/2026 a las 20:00 (data-drop-unlock); desde ahí lleva a la categoría SAQUEO WEB. Usa el mismo
-                   estilo y el mismo script de contador que los botones Drop (.sgns-hero-btn--drop) #}
-                <a href="/saqueo-web-136v1/" class="sgns-hero-btn sgns-hero-btn--drop sgns-hero-btn--saqueo is-locked" aria-disabled="true" data-drop-unlock="2026-11-13T20:00:00-03:00" data-drop-espera="Se activa en">
+                {# Botón BLACK SGNS (en lugar de Bermudas New, en el mismo lugar: a la derecha del botón DROPS). Bloqueado con candado y
+                   cuenta regresiva "Se activa en" hasta el sábado 28/11/2026 a las 00:00, la medianoche del viernes (data-drop-unlock); desde ahí lleva a la
+                   categoría del Black Friday. Usa el mismo estilo y el mismo script de contador que los botones Drop (.sgns-hero-btn--drop) #}
+                <a href="/black-friday-46sfk/" class="sgns-hero-btn sgns-hero-btn--drop sgns-hero-btn--bf is-locked" aria-disabled="true" data-drop-unlock="2026-11-28T00:00:00-03:00" data-drop-espera="Se activa en">
                     <span class="sgns-drop-lock" aria-hidden="true">
                         <svg class="sgns-drop-lock__closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="16" r="1.2" fill="currentColor" stroke="none"/></svg>
                         <svg class="sgns-drop-lock__open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 7.6-1.7"/><circle cx="12" cy="16" r="1.2" fill="currentColor" stroke="none"/></svg>
                     </span>
                     <span class="sgns-drop-txt">
-                        <span class="sgns-drop-top"><b>SAQUEO</b><span class="sgns-drop-label"><i></i><span class="js-drop-label">Se desbloquea en</span></span></span>
+                        <span class="sgns-drop-top"><b>BLACK SGNS</b><span class="sgns-drop-label"><i></i><span class="js-drop-label">Se desbloquea en</span></span></span>
                         <em class="js-drop-count sgns-drop-count"><svg class="sgns-drop-crono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.6 1.6M9.5 2.5h5M12 2.5v3.5M19 6l1.4-1.4"/></svg><span><i>--</i><u>d</u></span><span><i>--</i><u>h</u></span><span><i>--</i><u>m</u></span><span><i>--</i><u>s</u></span></em>
                     </span>
                 </a>
+
             </div>
 
             <style>
@@ -469,8 +466,6 @@
             .redesign-active .sgns-hero-botones > .sgns-hero-promos, .redesign-active .sgns-hero-botones > .sgns-hero-btn--linea { grid-column: 2; grid-row: 1; }
             .redesign-active .sgns-hero-botones > .sgns-hero-btn--drop2 { grid-column: 1; grid-row: 2; }
             .redesign-active .sgns-hero-botones > .sgns-hero-btn--cyber { grid-column: 2; grid-row: 2; }
-            /* SAQUEO: segunda fila, centrado entre Drops (izquierda) y Bermudas (derecha) */
-            .redesign-active .sgns-hero-botones > .sgns-hero-btn--saqueo { grid-column: 1 / span 2; grid-row: 2; justify-self: center; }
             /* CYBER SGNS en neón: fondo negro, tubo cian alrededor que late, "se desbloquea en" en rosa y la cuenta en cian encendido */
             .redesign-active .sgns-hero-btn--cyber.sgns-hero-btn--cyber { background: #07060d !important; border: 1.5px solid #E60000 !important; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: 0 0 10px rgba(230,0,0,.6), inset 0 0 10px rgba(230,0,0,.3), 0 0 30px rgba(230,0,0,.2); }
             .redesign-active .sgns-hero-btn--cyber.is-locked { animation: sgnsCyberNeon 2.2s ease-in-out infinite; }
@@ -495,6 +490,11 @@
                vuelve a aparecer en el mismo lugar que tenía el Cyber */
             .redesign-active .sgns-hero-botones:not(.sgns-cyber-fin) > .sgns-hero-promos, .redesign-active .sgns-hero-botones:not(.sgns-cyber-fin) > .sgns-hero-btn--linea { display: none !important; }
             .redesign-active .sgns-hero-botones.sgns-cyber-fin > .sgns-hero-promos, .redesign-active .sgns-hero-botones.sgns-cyber-fin > .sgns-hero-btn--linea { grid-column: 2; grid-row: 1; }
+            /* BLACK SGNS: en el lugar que tenía Bermudas New, a la derecha del botón DROPS (le gana a la regla de los Drop, que van
+               a la columna 1). "BLACK SGNS" es más largo que "Drop 01": el texto arranca más a la izquierda, como el del Cyber */
+            .redesign-active .sgns-hero-botones > .sgns-hero-btn--drop.sgns-hero-btn--bf { grid-column: 2; grid-row: 1; }
+            .redesign-active .sgns-hero-btn--bf { padding-left: 28px !important; }
+            @media (max-width: 767px) { .redesign-active .sgns-hero-btn--bf { padding-left: 20px !important; } }
             /* Botón DROPS a la izquierda de Promociones: mismo tamaño que los botones, oscuro, con el número de Drops en
                una pastilla blanca. Mientras el Drop nuevo está bloqueado late en rojo y el punto rojo titila (también con las
                animaciones de Windows apagadas: es pedido) */

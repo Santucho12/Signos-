@@ -5,8 +5,8 @@
 {% paginate by 12 %}
 
 {# Categorías Drop (la URL dice "drop"): hero con video arriba de los productos, como el del inicio.
-   Drop Gorras no: usa la plantilla normal de productos. Cyber Monday usa el mismo hero #}
-{% if ('drop' in category.url | lower and 'gorra' not in category.url | lower) or 'cyber' in category.url | lower %}
+   Drop Gorras no: usa la plantilla normal de productos. Cyber Monday y BLACK SGNS (Black Friday) usan el mismo hero #}
+{% if ('drop' in category.url | lower and 'gorra' not in category.url | lower) or 'cyber' in category.url | lower or 'black-friday' in category.url | lower or 'black-sgns' in category.url | lower %}
 	{% include 'snipplets/drop-hero.tpl' %}
 {% endif %}
 

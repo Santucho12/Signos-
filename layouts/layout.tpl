@@ -17,7 +17,7 @@
 {% set _ruletas_activas = false %}
 {# Categorías Drop (la URL dice "drop"): hero con video e intro como el inicio (snipplets/drop-hero.tpl).
    Drop Gorras no: usa la plantilla normal de productos (la misma regla que templates/category.tpl) #}
-{% set _es_drop_cat = template == 'category' and (('drop' in category.url | lower and 'gorra' not in category.url | lower) or 'cyber' in category.url | lower) %}
+{% set _es_drop_cat = template == 'category' and (('drop' in category.url | lower and 'gorra' not in category.url | lower) or 'cyber' in category.url | lower or 'black-friday' in category.url | lower or 'black-sgns' in category.url | lower) %}
 {# La página del Cyber: ahí todas las tarjetas ya tienen el estilo del Cyber (snipplets/drop-hero.tpl), así que no se le
    suma el de .sgns-cyber-card (style-redesign.scss) a las que vienen marcadas por etiqueta #}
 {% set _es_cyber_cat = template == 'category' and 'cyber' in category.url | lower %}

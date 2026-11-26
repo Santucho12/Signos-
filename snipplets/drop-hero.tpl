@@ -21,6 +21,12 @@
 {# CYBER SGNS: portada con imagen fija (cyber-hero-desktop.webp y cyber-hero-mobile.webp), sin video ni título:
    el nombre ya está en la imagen #}
 {% set portada_cyber = 'cyber' in category.url | lower %}
+{# BLACK SGNS, el Black Friday (categoría con "black-friday" o "black-sgns" en la URL): portada animada propia (snipplets/blackfriday-portada.tpl)
+   y, por lo demás, la misma página oscura que el Cyber. bf_hasta es el descuento máximo que muestran la portada
+   y la primera tarjeta de beneficios (este es el único lugar donde se define) #}
+{% set portada_bf = 'black-friday' in category.url | lower or 'black-sgns' in category.url | lower %}
+{% set portada_promo = portada_cyber or portada_bf %}
+{% set bf_hasta = '50' %}
 {# Nombre a mostrar: siempre con dos cifras ("DROP 3" en la tienda se ve "DROP 03") #}
 {% set nombre_drop = category.name %}
 {% if nombre_drop | lower == 'drop 3' %}{% set nombre_drop = 'DROP 03' %}{% endif %}
@@ -34,7 +40,10 @@
 {# La página arranca siempre arriba de todo: al recargar, el navegador volvía a la posición anterior
    durante la intro y al terminar aparecía la grilla a mitad de pantalla #}
 <script>(function(){var r=document.documentElement;document.body.classList.add("sgns-drop-cat");if(window.__sgnsVuelta){return;}if("scrollRestoration" in history){history.scrollRestoration="manual";}r.classList.add("sgns-intro-on","sgns-intro-lock");setTimeout(function(){r.classList.remove("sgns-intro-on","sgns-intro-lock");},5000);})();</script>
-{% if portada_cyber %}
+{% if portada_bf %}
+<section class="redesign-hero sgns-drop-hero sgns-drop-hero--imagen" style="background: #070707;">
+    {% include 'snipplets/blackfriday-portada.tpl' %}
+{% elseif portada_cyber %}
 <section class="redesign-hero sgns-drop-hero sgns-drop-hero--imagen" style="background: #08060a;">
     {% include 'snipplets/cyber-portada.tpl' %}
 {% elseif not sin_video %}
@@ -44,15 +53,15 @@
 {% else %}
 <section class="redesign-hero sgns-drop-hero" style="background: #000;">
 {% endif %}
-    {% if not sin_video and not portada_cyber %}
+    {% if not sin_video and not portada_promo %}
     <video class="redesign-hero-video d-none d-md-block" muted loop playsinline preload="none" poster="{{ hero_poster_pc | static_url }}" data-hero-src="{{ hero_video_pc | static_url }}" data-hero-media="(min-width: 768px)" aria-hidden="true"></video>
     <video class="redesign-hero-video d-block d-md-none" muted loop playsinline preload="none" poster="{{ hero_poster_movil | static_url }}" data-hero-src="{{ hero_video_movil | static_url }}" data-hero-media="(max-width: 767px)" aria-hidden="true"></video>
     {% endif %}
-    {% if not portada_cyber %}<div class="redesign-hero-overlay"></div>{% endif %}
+    {% if not portada_promo %}<div class="redesign-hero-overlay"></div>{% endif %}
     <div class="sgns-intro" id="sgns-intro" aria-hidden="true"><div class="sgns-intro__veil"></div></div>
     <div class="redesign-hero-content-box">
         <div class="sgns-hero-marca">
-            <p class="redesign-hero-title sgns-drop-hero__titulo" aria-hidden="true"{% if portada_cyber %} style="visibility: hidden;"{% endif %}>{{ nombre_drop }}</p>
+            <p class="redesign-hero-title sgns-drop-hero__titulo" aria-hidden="true"{% if portada_promo %} style="visibility: hidden;"{% endif %}>{{ nombre_drop }}</p>
         </div>
     </div>
 </section>
@@ -60,7 +69,112 @@
    (escritorio) y drop-trio-1/2/3-mobile.mp4 (celular, más livianos).
    Drop 02: drop02-trio-1/2/3-v3, cortes de 3,5 segundos del video del hero (4-7,5, 1-4,5 y 6-9,5), en ese orden #}
 {% set trio = es_drop1 ? ['drop-trio-1', 'drop-trio-3', 'drop-trio-2'] : (es_drop4 ? ['drop04-trio-1', 'drop04-trio-2', 'drop04-trio-3'] : (es_drop3 ? ['drop03-trio-1', 'drop03-trio-2', 'drop03-trio-3'] : ['drop02-trio-1-v3', 'drop02-trio-2-v3', 'drop02-trio-3-v3'])) %}
-{% if portada_cyber %}
+{% if portada_bf %}
+{# BLACK SGNS: en lugar de los tres videos, los beneficios en UNA SOLA LÍNEA gigante sobre negro:
+   "50% OFF / 3 Y 6 CUOTAS / ENVÍO GRATIS" en Anton (la letra del SALE de la portada), con las barras en rojo y debajo de cada
+   dato su explicación. Arriba el rótulo "BLACK SGNS · BENEFICIOS" entre dos líneas finas y otra línea fina abajo.
+   Al entrar en pantalla: las líneas se dibujan desde el centro, los datos suben desde abajo uno detrás de otro, las barras
+   caen con un golpe y aparecen los textos. En el celular (no entra en un renglón) los datos van uno debajo del otro,
+   centrados y sin las barras. Con "reducir movimiento" todo aparece con un fundido #}
+<section class="sgns-bfl" id="sgns-bfl">
+    <style>
+    html body.sgns-drop-cat .sgns-bfl { position: relative; z-index: 1; background: #0b0b0b; padding: 96px 32px 100px; }
+    /* El título de los productos monta 2px sobre esta sección: si no, en algunos anchos quedaba una rendija de medio píxel por la
+       que se veía el rojo de la portada (que está fija detrás) como una línea roja */
+    html body.sgns-drop-cat .sgns-bfl { margin-bottom: -2px; }
+    .sgns-bfl *, .sgns-bfl *::before, .sgns-bfl *::after { box-sizing: border-box; }
+    .sgns-bfl__caja { max-width: 1400px; margin: 0 auto; display: flex; flex-direction: column; gap: 34px; }
+    .sgns-bfl__cabeza { display: flex; align-items: center; gap: 20px; }
+    .sgns-bfl__linea { flex: 1; height: 1px; background: #333; }
+    .sgns-bfl__cabeza .sgns-bfl__linea:first-child { transform-origin: right center; }
+    .sgns-bfl__cabeza .sgns-bfl__linea:last-child { transform-origin: left center; }
+    .sgns-bfl__pie { height: 1px; background: #333; transform-origin: center; }
+    #sgns-bfl p.sgns-bfl__rotulo { margin: 0 !important; padding: 0 !important; font-family: 'Archivo Black', 'Arial Black', sans-serif !important; font-weight: 400 !important; font-style: normal !important; text-transform: uppercase !important; letter-spacing: .32em !important; font-size: 13px !important; line-height: 1.2 !important; white-space: nowrap; color: #ff3b3b !important; -webkit-text-fill-color: #ff3b3b !important; }
+    /* La línea: datos y barras en fila, todo arrancando arriba para que las barras queden a la altura de los datos */
+    .sgns-bfl__fila { display: flex; justify-content: center; align-items: flex-start; gap: 34px; }
+    /* Cada columna mide lo que su dato grande: el texto de abajo se acomoda a ese ancho y no ensancha la fila */
+    .sgns-bfl__dato { flex: none; width: min-content; display: flex; flex-direction: column; gap: 16px; }
+    /* La máscara deja aire arriba para el acento de ENVÍO (con line-height .9 se cortaba) */
+    .sgns-bfl__mascara { display: block; overflow: hidden; padding-top: .7em; margin-top: -.7em; }
+    #sgns-bfl p.sgns-bfl__valor, #sgns-bfl span.sgns-bfl__barra { margin: 0 !important; padding: 0 !important; font-family: 'Anton', 'Impact', sans-serif !important; font-weight: 400 !important; font-style: normal !important; text-transform: uppercase !important; letter-spacing: 0 !important; font-size: clamp(44px, calc((100vw - 220px) / 15.5), 92px) !important; line-height: .9 !important; white-space: nowrap; }
+    #sgns-bfl p.sgns-bfl__valor { color: #fff !important; -webkit-text-fill-color: #fff !important; }
+    #sgns-bfl span.sgns-bfl__barra { display: block; flex: none; padding-top: 0 !important; color: #E60000 !important; -webkit-text-fill-color: #E60000 !important; }
+    #sgns-bfl p.sgns-bfl__texto { margin: 0 !important; padding: 0 !important; min-width: 15ch; font-family: 'Outfit', sans-serif !important; font-weight: 400 !important; font-style: normal !important; text-transform: none !important; letter-spacing: 0 !important; font-size: 16px !important; line-height: 1.45 !important; color: rgba(255,255,255,.7) !important; -webkit-text-fill-color: rgba(255,255,255,.7) !important; }
+
+    /* Animación al entrar en pantalla (las clases las pone el script de abajo) */
+    .sgns-bfl.js-anima .sgns-bfl__linea, .sgns-bfl.js-anima .sgns-bfl__pie { scale: 0 1; }
+    .sgns-bfl.js-anima p.sgns-bfl__rotulo, .sgns-bfl.js-anima p.sgns-bfl__texto, .sgns-bfl.js-anima span.sgns-bfl__barra { opacity: 0; }
+    .sgns-bfl.js-anima p.sgns-bfl__valor { translate: 0 105%; }
+    .sgns-bfl__dato:nth-of-type(1) { --k: 0; } .sgns-bfl__dato:nth-of-type(2) { --k: 1; } .sgns-bfl__dato:nth-of-type(3) { --k: 2; }
+    .sgns-bfl__barra:nth-of-type(1) { --k: 0; } .sgns-bfl__barra:nth-of-type(2) { --k: 1; }
+    .sgns-bfl.is-visible .sgns-bfl__linea, .sgns-bfl.is-visible .sgns-bfl__pie { animation: sgnsBflLinea .9s cubic-bezier(.65,0,.35,1) both; }
+    .sgns-bfl.is-visible .sgns-bfl__pie { animation-delay: .9s; }
+    .sgns-bfl.is-visible p.sgns-bfl__rotulo { animation: sgnsBflFundido .6s ease-out .3s both; }
+    .sgns-bfl.is-visible p.sgns-bfl__valor { animation: sgnsBflSube .9s cubic-bezier(.16,.9,.3,1) calc(.2s + var(--k) * .18s) both; }
+    .sgns-bfl.is-visible span.sgns-bfl__barra { animation: sgnsBflGolpe .5s cubic-bezier(.3,1.6,.5,1) calc(.45s + var(--k) * .18s) both; }
+    .sgns-bfl.is-visible p.sgns-bfl__texto { animation: sgnsBflFundido .7s ease-out calc(.75s + var(--k) * .18s) both; }
+    @keyframes sgnsBflLinea { from { scale: 0 1; } to { scale: 1 1; } }
+    @keyframes sgnsBflSube { from { translate: 0 105%; } to { translate: 0 0; } }
+    @keyframes sgnsBflGolpe { from { opacity: 0; translate: 0 -40%; scale: 1.6; } to { opacity: 1; translate: 0 0; scale: 1; } }
+    @keyframes sgnsBflFundido { from { opacity: 0; } to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) {
+        .sgns-bfl.js-anima .sgns-bfl__linea, .sgns-bfl.js-anima .sgns-bfl__pie { scale: 1 1; opacity: 0; }
+        .sgns-bfl.js-anima p.sgns-bfl__valor { translate: 0 0; opacity: 0; }
+        .sgns-bfl.is-visible .sgns-bfl__linea, .sgns-bfl.is-visible .sgns-bfl__pie, .sgns-bfl.is-visible p.sgns-bfl__valor, .sgns-bfl.is-visible span.sgns-bfl__barra { animation: sgnsBflFundido .7s ease-out calc(var(--k, 0) * .12s) both; }
+    }
+    /* Celular y tablet angosta: uno debajo del otro, centrados, con la barra entre cada uno */
+    @media (max-width: 900px) {
+        html body.sgns-drop-cat .sgns-bfl { padding: 64px 24px 68px; }
+        .sgns-bfl__caja { gap: 26px; }
+        .sgns-bfl__cabeza { gap: 14px; }
+        #sgns-bfl p.sgns-bfl__rotulo { letter-spacing: .26em !important; font-size: 11px !important; }
+        .sgns-bfl__fila { flex-direction: column; align-items: center; gap: 34px; text-align: center; }
+        /* En el celular sin las barras rojas entre los datos: alcanza con el espacio */
+        .sgns-bfl__barra { display: none !important; }
+        .sgns-bfl__dato { align-items: center; gap: 10px; }
+        #sgns-bfl p.sgns-bfl__valor { font-size: min(17vw, 84px) !important; }
+        #sgns-bfl p.sgns-bfl__texto { font-size: 15px !important; }
+    }
+    </style>
+    <div class="sgns-bfl__caja">
+        <div class="sgns-bfl__cabeza">
+            <span class="sgns-bfl__linea" aria-hidden="true"></span>
+            <p class="sgns-bfl__rotulo">BLACK SGNS · Beneficios</p>
+            <span class="sgns-bfl__linea" aria-hidden="true"></span>
+        </div>
+        <div class="sgns-bfl__fila">
+            <div class="sgns-bfl__dato">
+                <div class="sgns-bfl__mascara"><p class="sgns-bfl__valor">{{ bf_hasta }}% OFF</p></div>
+                <p class="sgns-bfl__texto">Hasta {{ bf_hasta }}% en prendas seleccionadas, solo durante BLACK SGNS.</p>
+            </div>
+            <span class="sgns-bfl__barra" aria-hidden="true">/</span>
+            <div class="sgns-bfl__dato">
+                <div class="sgns-bfl__mascara"><p class="sgns-bfl__valor">3 Y 6 cuotas</p></div>
+                <p class="sgns-bfl__texto">Sin interés, pagando con tarjeta.</p>
+            </div>
+            <span class="sgns-bfl__barra" aria-hidden="true">/</span>
+            <div class="sgns-bfl__dato">
+                <div class="sgns-bfl__mascara"><p class="sgns-bfl__valor">Envío gratis</p></div>
+                <p class="sgns-bfl__texto">En compras desde $80.000.</p>
+            </div>
+        </div>
+        <span class="sgns-bfl__pie" aria-hidden="true"></span>
+    </div>
+    <script>
+    (function() {
+        var s = document.getElementById('sgns-bfl');
+        if (!s || !('IntersectionObserver' in window)) { return; }
+        s.classList.add('js-anima');
+        var io = new IntersectionObserver(function(e) {
+            if (!e[0].isIntersecting) { return; }
+            io.disconnect();
+            s.classList.add('is-visible');
+        }, { threshold: 0.3 });
+        io.observe(s);
+    })();
+    </script>
+</section>
+{% elseif portada_cyber %}
 {# CYBER SGNS: en lugar de los tres videos, tres tarjetas con los beneficios, sobre negro y con neón rojo #}
 <section class="sgns-cyber-beneficios" id="sgns-cyber-beneficios">
     <style>
@@ -153,7 +267,7 @@
 </section>
 {% endif %}
 {# Cyber Monday: mismos textos de la cinta que un Drop, con los datos del evento #}
-{% set es_cyber = 'cyber' in category.url | lower %}
+{% set es_cyber = portada_promo %}
 {# CYBER SGNS: la sección de productos va en blanco (el hero y la fila de videos siguen igual) y las tarjetas
    llevan los colores de neón del evento: etiqueta de descuento como cartel de neón rosa, cuotas en píldora negra
    con el texto en cian y el precio con transferencia en rosa. Cian y rosa más oscuros para los textos chicos #}
@@ -203,14 +317,69 @@ html:not(#sgns) body.sgns-drop-cat:not(#sgns) .js-product-table .sgns-bolsa { ri
 }
 </style>
 {% endif %}
-{% set cinta_1 = es_cyber ? 'CYBER SALE' : 'Edición limitada' %}
-{% set cinta_2 = es_cyber ? '2 al 4 de noviembre' : 'Desde China' %}
+{% if portada_bf %}
+{# BLACK SGNS: tarjetas de producto como un TICKET. Pisa la tarjeta de neón del Cyber de arriba (más especificidad:
+   :not(#sgnsb) de más), solo en esta página:
+   - tarjeta gris muy oscura con borde finito y esquinas redondeadas, sin neón
+   - el -% en una píldora roja plana con letras blancas, arriba a la derecha (sin neón)
+   - el precio en blanco con volumen rojo (como las letras de la etiqueta de la portada), las cuotas como texto y el precio con transferencia en una píldora blanca
+   - al pasar el mouse la tarjeta sube un poco y el borde se pone rojo
+   Con "reducir movimiento" no sube #}
+<style>
+html:not(#sgns):not(#sgnsb) body.sgns-drop-cat:not(#sgns):not(#sgnsb) .js-product-table .js-item-product { padding: 0 8px 26px !important; transition: translate .35s cubic-bezier(.2,.8,.2,1); }
+html:not(#sgns):not(#sgnsb) body.sgns-drop-cat:not(#sgns):not(#sgnsb) .js-product-table .js-item-product::before { left: 8px !important; right: 8px !important; top: 0 !important; bottom: 26px !important; border-radius: 16px !important; background: #141414 !important; box-shadow: inset 0 0 0 1px #2a2a2a, 0 22px 40px -22px rgba(0,0,0,.9) !important; transition: box-shadow .35s; }
+html:not(#sgns):not(#sgnsb) body.sgns-drop-cat:not(#sgns):not(#sgnsb) .js-product-table .js-item-product:hover { translate: 0 -6px; }
+html:not(#sgns):not(#sgnsb) body.sgns-drop-cat:not(#sgns):not(#sgnsb) .js-product-table .js-item-product:hover::before { box-shadow: inset 0 0 0 1.5px #E60000, 0 26px 44px -22px rgba(0,0,0,.95) !important; }
+html:not(#sgns):not(#sgnsb) body.sgns-drop-cat:not(#sgns):not(#sgnsb) .js-product-table .js-item-product .item-image { margin: 0 !important; border-radius: 16px 16px 0 0 !important; overflow: hidden; }
+html:not(#sgns):not(#sgnsb) body.sgns-drop-cat:not(#sgns):not(#sgnsb) .js-product-table .item-description { position: relative; padding: 24px 20px 20px !important; }
+/* Nombre: el tema le da sangría y margen arriba; todo alineado */
+html:not(#sgns):not(#sgnsb) body.sgns-drop-cat:not(#sgns):not(#sgnsb) .js-product-table .item-name.nov-card__name, html:not(#sgns):not(#sgnsb) body.sgns-drop-cat:not(#sgns):not(#sgnsb) .js-product-table .item-product:hover .item-name.nov-card__name { margin: 0 0 12px !important; padding: 0 !important; font-family: 'Outfit', sans-serif !important; font-weight: 600 !important; font-size: 15px !important; letter-spacing: .03em !important; text-transform: uppercase !important; line-height: 1.3 !important; color: #fff !important; }
+html:not(#sgns):not(#sgnsb) body.sgns-drop-cat:not(#sgns):not(#sgnsb) .js-product-table .sgns-precio { padding: 0 !important; align-items: baseline; }
+/* Precio: blanco con volumen rojo; el anterior chico y tachado */
+html:not(#sgns):not(#sgnsb) body.sgns-drop-cat:not(#sgns):not(#sgnsb) .js-product-table .sgns-precio .sgns-precio__actual { font-family: 'Archivo Black', 'Arial Black', sans-serif !important; font-weight: 400 !important; font-size: 26px !important; line-height: 1.1 !important; letter-spacing: -.01em !important; color: #fff !important; -webkit-text-fill-color: #fff !important; text-shadow: -1px 1px 0 #ff2a2a, -2px 2px 0 #E60000, -3px 3px 0 #b30000, -4px 4px 0 #7a0000 !important; }
+html:not(#sgns):not(#sgnsb) body.sgns-drop-cat:not(#sgns):not(#sgnsb) .js-product-table .sgns-precio .sgns-precio__antes { font-family: 'Outfit', sans-serif !important; font-weight: 400 !important; font-size: 14px !important; color: rgba(255,255,255,.5) !important; -webkit-text-fill-color: rgba(255,255,255,.5) !important; text-decoration: line-through !important; text-decoration-color: rgba(255,255,255,.5) !important; -webkit-text-decoration-color: rgba(255,255,255,.5) !important; }
+/* Cuotas: texto simple (sin la píldora del Cyber) */
+html:not(#sgns):not(#sgnsb) body.sgns-drop-cat:not(#sgns):not(#sgnsb) .js-product-table .sgns-precio .sgns-precio__cuotas { display: block !important; background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; padding: 0 !important; margin: 12px 0 0 !important; font-family: 'Outfit', sans-serif !important; font-weight: 400 !important; font-size: 13px !important; line-height: 1.35 !important; text-transform: none !important; letter-spacing: 0 !important; color: rgba(255,255,255,.72) !important; -webkit-text-fill-color: rgba(255,255,255,.72) !important; }
+html:not(#sgns):not(#sgnsb) body.sgns-drop-cat:not(#sgns):not(#sgnsb) .js-product-table .sgns-precio .sgns-precio__cuotas b { font-weight: 600 !important; color: #fff !important; -webkit-text-fill-color: #fff !important; text-transform: none !important; }
+/* Precio con transferencia: píldora blanca con letras negras */
+html:not(#sgns):not(#sgnsb) body.sgns-drop-cat:not(#sgns):not(#sgnsb) .js-product-table .sgns-precio .sgns-precio__transf { display: block !important; width: fit-content !important; max-width: 100%; flex: none !important; margin-top: 12px !important; padding: 7px 13px !important; border-radius: 999px !important; background: #f4f4f4 !important; }
+html:not(#sgns):not(#sgnsb) body.sgns-drop-cat:not(#sgns):not(#sgnsb) .js-product-table .sgns-precio .sgns-precio__transf, html:not(#sgns):not(#sgnsb) body.sgns-drop-cat:not(#sgns):not(#sgnsb) .js-product-table .sgns-precio .sgns-precio__transf * { font-family: 'Outfit', sans-serif !important; font-weight: 700 !important; font-size: 13px !important; line-height: 1.2 !important; text-transform: none !important; letter-spacing: 0 !important; color: #0b0b0b !important; -webkit-text-fill-color: #0b0b0b !important; text-shadow: none !important; }
+/* -%: píldora roja plana con letras blancas (la misma forma que la de transferencia), sin neón, en el lugar de siempre */
+html:not(#sgns):not(#sgnsb) body.sgns-drop-cat:not(#sgns):not(#sgnsb) .js-product-table .sgns-discount-badge { background: #E60000 !important; color: #fff !important; -webkit-text-fill-color: #fff !important; border: 0 !important; border-radius: 999px !important; box-shadow: 0 6px 14px rgba(0,0,0,.35) !important; text-shadow: none !important; font-family: 'Archivo Black', 'Arial Black', sans-serif !important; font-weight: 400 !important; font-size: 15px !important; line-height: 1 !important; letter-spacing: 0 !important; padding: 8px 13px !important; }
+@media (max-width: 767px) {
+  html:not(#sgns):not(#sgnsb) body.sgns-drop-cat:not(#sgns):not(#sgnsb) .js-product-table .sgns-discount-badge { font-size: 12px !important; padding: 6px 10px !important; }
+  html:not(#sgns):not(#sgnsb) body.sgns-drop-cat:not(#sgns):not(#sgnsb) .js-product-table .js-item-product { padding: 0 5px 14px !important; }
+  html:not(#sgns):not(#sgnsb) body.sgns-drop-cat:not(#sgns):not(#sgnsb) .js-product-table .js-item-product::before { left: 5px !important; right: 5px !important; bottom: 14px !important; border-radius: 12px !important; }
+  html:not(#sgns):not(#sgnsb) body.sgns-drop-cat:not(#sgns):not(#sgnsb) .js-product-table .js-item-product .item-image { border-radius: 12px 12px 0 0 !important; }
+  html:not(#sgns):not(#sgnsb) body.sgns-drop-cat:not(#sgns):not(#sgnsb) .js-product-table .item-description { padding: 18px 12px 14px !important; }
+  html:not(#sgns):not(#sgnsb) body.sgns-drop-cat:not(#sgns):not(#sgnsb) .js-product-table .item-name.nov-card__name { font-size: 12px !important; margin-bottom: 8px !important; }
+  html:not(#sgns):not(#sgnsb) body.sgns-drop-cat:not(#sgns):not(#sgnsb) .js-product-table .sgns-precio .sgns-precio__actual { font-size: 19px !important; text-shadow: -1px 1px 0 #ff2a2a, -2px 2px 0 #E60000, -3px 3px 0 #8f0000 !important; }
+  html:not(#sgns):not(#sgnsb) body.sgns-drop-cat:not(#sgns):not(#sgnsb) .js-product-table .sgns-precio .sgns-precio__cuotas { font-size: 12px !important; margin-top: 8px !important; }
+  html:not(#sgns):not(#sgnsb) body.sgns-drop-cat:not(#sgns):not(#sgnsb) .js-product-table .sgns-precio .sgns-precio__transf { margin-top: 8px !important; padding: 5px 10px !important; }
+  html:not(#sgns):not(#sgnsb) body.sgns-drop-cat:not(#sgns):not(#sgnsb) .js-product-table .sgns-precio .sgns-precio__transf, html:not(#sgns):not(#sgnsb) body.sgns-drop-cat:not(#sgns):not(#sgnsb) .js-product-table .sgns-precio .sgns-precio__transf * { font-size: 11px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not(#sgns):not(#sgnsb) body.sgns-drop-cat:not(#sgns):not(#sgnsb) .js-product-table .js-item-product:hover { translate: none; }
+}
+</style>
+{% endif %}
+{% set cinta_1 = portada_bf ? 'BLACK SGNS' : (es_cyber ? 'CYBER SALE' : 'Edición limitada') %}
+{% set cinta_2 = portada_bf ? 'Hasta ' ~ bf_hasta ~ '% OFF' : (es_cyber ? '2 al 4 de noviembre' : 'Desde China') %}
 {# Encabezado de los productos: cinta negra que corre y el nombre del Drop con la cantidad de piezas #}
 <section class="sgns-drop-cabecera">
     <div class="sgns-drop-cabecera__cinta" aria-hidden="true"><div class="sgns-drop-cabecera__pista"><span><i></i>{{ cinta_1 }}</span><span><i></i>{{ cinta_2 }}</span><span><i></i>SGNS Studio</span><span><i></i>{{ nombre_drop }}</span><span><i></i>{{ cinta_1 }}</span><span><i></i>{{ cinta_2 }}</span><span><i></i>SGNS Studio</span><span><i></i>{{ nombre_drop }}</span><span><i></i>{{ cinta_1 }}</span><span><i></i>{{ cinta_2 }}</span><span><i></i>SGNS Studio</span><span><i></i>{{ nombre_drop }}</span><span><i></i>{{ cinta_1 }}</span><span><i></i>{{ cinta_2 }}</span><span><i></i>SGNS Studio</span><span><i></i>{{ nombre_drop }}</span><span><i></i>{{ cinta_1 }}</span><span><i></i>{{ cinta_2 }}</span><span><i></i>SGNS Studio</span><span><i></i>{{ nombre_drop }}</span><span><i></i>{{ cinta_1 }}</span><span><i></i>{{ cinta_2 }}</span><span><i></i>SGNS Studio</span><span><i></i>{{ nombre_drop }}</span><span><i></i>{{ cinta_1 }}</span><span><i></i>{{ cinta_2 }}</span><span><i></i>SGNS Studio</span><span><i></i>{{ nombre_drop }}</span><span><i></i>{{ cinta_1 }}</span><span><i></i>{{ cinta_2 }}</span><span><i></i>SGNS Studio</span><span><i></i>{{ nombre_drop }}</span></div></div>
     <div class="sgns-drop-cabecera__titulo">
         <span class="sgns-drop-cabecera__kicker"><i></i>La colección<span class="js-drop-piezas"></span></span>
-        {% if es_cyber %}
+        {% if portada_bf %}
+        {# BLACK SGNS: el nombre en blanco con el mismo volumen rojo que las letras de la etiqueta de la portada #}
+        <p class="sgns-drop-cabecera__nombre sgns-bf-nombre" id="sgns-bf-nombre">BLACK SGNS</p>
+        <style>
+        html body #sgns-bf-nombre.sgns-drop-cabecera__nombre { --p: .012em; font-family: 'Archivo Black', 'Arial Black', sans-serif !important; font-weight: 400 !important; font-style: normal !important; text-transform: uppercase !important; letter-spacing: -.01em !important; line-height: 1 !important; color: #fff !important; -webkit-text-fill-color: #fff !important; white-space: nowrap;
+            text-shadow: calc(var(--p) * -1) var(--p) 0 #ff2a2a, calc(var(--p) * -2) calc(var(--p) * 2) 0 #f20000, calc(var(--p) * -3) calc(var(--p) * 3) 0 #E60000, calc(var(--p) * -4) calc(var(--p) * 4) 0 #E60000, calc(var(--p) * -5) calc(var(--p) * 5) 0 #d60000, calc(var(--p) * -6) calc(var(--p) * 6) 0 #c40000, calc(var(--p) * -7) calc(var(--p) * 7) 0 #a30000, calc(var(--p) * -8) calc(var(--p) * 8) 0 #7a0000 !important; }
+        /* Celular: un poco más chico para que BLACK SGNS entre en una sola fila */
+        @media (max-width: 767px) { html body #sgns-bf-nombre.sgns-drop-cabecera__nombre { font-size: calc(10.4vw - 4px) !important; } }
+        </style>
+        {% elseif es_cyber %}
         {# CYBER SGNS: el nombre como cartel de neón (solo borde), CYBER en cian y SGNS en rosa, en una sola fila #}
         <p class="sgns-drop-cabecera__nombre sgns-cyber-nombre" id="sgns-cyber-nombre"><span class="sgns-cyber-nombre__p sgns-cyber-nombre__p--cyber">CYBER<span>CYBER</span></span> <span class="sgns-cyber-nombre__p sgns-cyber-nombre__p--sgns">SALE<span>SALE</span></span></p>
         <style>
