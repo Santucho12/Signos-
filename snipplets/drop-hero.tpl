@@ -354,7 +354,7 @@ html:not(#sgns):not(#sgnsb) body.sgns-drop-cat:not(#sgns):not(#sgnsb) .js-produc
   html:not(#sgns):not(#sgnsb) body.sgns-drop-cat:not(#sgns):not(#sgnsb) .js-product-table .item-description { padding: 18px 12px 14px !important; }
   html:not(#sgns):not(#sgnsb) body.sgns-drop-cat:not(#sgns):not(#sgnsb) .js-product-table .item-name.nov-card__name { font-size: 12px !important; margin-bottom: 8px !important; }
   html:not(#sgns):not(#sgnsb) body.sgns-drop-cat:not(#sgns):not(#sgnsb) .js-product-table .sgns-precio .sgns-precio__actual { font-size: 19px !important; text-shadow: -1px 1px 0 #ff2a2a, -2px 2px 0 #E60000, -3px 3px 0 #8f0000 !important; }
-  html:not(#sgns):not(#sgnsb) body.sgns-drop-cat:not(#sgns):not(#sgnsb) .js-product-table .sgns-precio .sgns-precio__cuotas { font-size: 12px !important; margin-top: 8px !important; }
+  html:not(#sgns):not(#sgnsb) body.sgns-drop-cat:not(#sgns):not(#sgnsb) .js-product-table .sgns-precio .sgns-precio__cuotas { font-size: 11px !important; margin-top: 8px !important; }
   html:not(#sgns):not(#sgnsb) body.sgns-drop-cat:not(#sgns):not(#sgnsb) .js-product-table .sgns-precio .sgns-precio__transf { margin-top: 8px !important; padding: 5px 10px !important; }
   html:not(#sgns):not(#sgnsb) body.sgns-drop-cat:not(#sgns):not(#sgnsb) .js-product-table .sgns-precio .sgns-precio__transf, html:not(#sgns):not(#sgnsb) body.sgns-drop-cat:not(#sgns):not(#sgnsb) .js-product-table .sgns-precio .sgns-precio__transf * { font-size: 11px !important; }
 }
