@@ -52,11 +52,15 @@
             })();
         </script>
         <style>html.sgns-vuelta .sgns-intro { display: none !important; }</style>
-        {# Crossup (la app que recomienda productos al agregar al carrito): su escáner leyó mal el descuento por
-           transferencia. Comparó el precio con transferencia contra el precio tachado de una prenda en oferta y le dio
-           40% en vez de 20%, y el pop-up decía "40 % off con transferencia". Las respuestas de su servidor pasan por
-           esta página antes de llegar al pop-up: acá se pisa ese porcentaje con el descuento real de Tiendanube
-           (precio vs. precio con transferencia de los productos de la página). Si Crossup lo corrige, esto no cambia nada. #}
+        {# Crossup (la app que recomienda productos al agregar al carrito). Sus pop-ups se dibujan en páginas de Crossup
+           (iframes), pero el diseño, los textos y los datos que usan los pide su script desde ESTA página: las respuestas
+           de su servidor pasan por window.fetch antes de llegar al pop-up. Acá se retocan:
+           1. Diseño SGNS: Crossup escanea la tienda y arma colores, tipografías y componentes con lo que encuentra
+              (storeDesign). Se reemplaza por el de la tienda: Outfit, negro y blanco, rojo solo en ofertas, píldoras.
+           2. Descuento por transferencia: su escáner comparó el precio con transferencia contra el precio tachado de una
+              prenda en oferta y guardó 40% en vez de 20%. Se pone el real de Tiendanube (data-variants de la página).
+           3. "Añadir al carrito" pasa a "Agregar al carrito", como el botón de la tienda (y la Ñ se cortaba en el pop-up).
+           Para probar cambios sin la tienda: scratchpad crossup/harness.html carga el pop-up con una respuesta guardada. #}
         <script>
             (function() {
                 if (!window.fetch || !window.Response) { return; }
@@ -76,15 +80,75 @@
                     }
                     return 20; // páginas sin productos (el carrito, por ejemplo)
                 }
-                function corregir(o, pct, prof) {
+
+                // --- Diseño SGNS (mismo formato que el escaneo de Crossup) ---
+                var NEGRO = '#0a0a0a', ROJO = '#E60000', GRIS = '#8c8c8c', LINEA = '#e4e4e4', F = 'Outfit, sans-serif';
+                function junto(a, b) { var r = {}, k; for (k in a) { r[k] = a[k]; } for (k in b) { r[k] = b[k]; } return r; }
+                function texto(o) { return junto({ fontFamily: F, fontSize: 13, fontWeight: 400, lineHeight: null, letterSpacing: 0, textTransform: 'none', color: NEGRO, textAlign: 'start', textDecoration: 'none', fontStyle: 'normal' }, o); }
+                function caja(o) { return junto({ backgroundColor: null, borderColor: null, borderWidth: 0, borderRadius: 0, padding: [0, 0, 0, 0], width: null, height: null, boxShadow: null }, o); }
+                var etiqueta = junto(texto({ fontSize: 11, fontWeight: 700, letterSpacing: 0.4, color: '#ffffff', lineHeight: 11 }), caja({ backgroundColor: ROJO, borderRadius: 999, padding: [5, 9, 5, 9] }));
+                function disenoSgns(widgets) {
+                    var w = widgets || {};
+                    return {
+                        confidence: 'html', buttonShape: 'pill', buttonRadiusPx: 999, uppercaseButtons: true,
+                        colorFamilies: { primary: 'black', background: 'white', foreground: 'black', header: 'white' },
+                        tokens: {
+                            colors: { primary: NEGRO, onPrimary: '#ffffff', accent: ROJO, background: '#ffffff', foreground: NEGRO, headerBackground: '#ffffff', headerForeground: NEGRO, labelBackground: ROJO, labelForeground: '#ffffff', footerBackground: '#ffffff', footerForeground: NEGRO, success: NEGRO, danger: ROJO, warning: ROJO },
+                            fonts: { body: F, heading: F, headingWeight: '600', googleFamilies: ['Outfit'], googleFontsHref: 'https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap' },
+                            sizes: { base: '13px', small: '11px', big: '15px', large: '17px', h1: '30px', h2: '26px', h3: '22px', h4: '20px', h5: '18px', h6: '16px' },
+                            button: { radius: '999px', textTransform: 'uppercase', letterSpacing: '1.6px', padding: '13px', fontSize: '12px', fontWeight: '600' },
+                            input: { radius: '999px', borderColor: LINEA, padding: '10px' },
+                            radius: { button: '999px', card: '14px' },
+                            confidence: 'html'
+                        },
+                        components: {
+                            schemaVersion: 1,
+                            productCard: {
+                                textAlign: 'left', card: caja({}),
+                                image: caja({ backgroundColor: '#f2f2f2', borderRadius: 14, aspectRatio: 0.8, objectFit: 'cover' }),
+                                name: texto({ fontSize: 12.5, fontWeight: 500, letterSpacing: 0.5, textTransform: 'uppercase', lineHeight: 16 }),
+                                price: texto({ fontSize: 15, fontWeight: 700 }),
+                                compareAt: texto({ fontSize: 12, color: GRIS, textDecoration: 'line-through' }),
+                                label: etiqueta, labelText: '-25%', button: null,
+                                gaps: { imageToName: 12, nameToPrice: 3 }
+                            },
+                            productDetail: {
+                                title: texto({ fontSize: 30, fontWeight: 600, letterSpacing: 2.5, textTransform: 'uppercase', lineHeight: 34 }),
+                                price: texto({ fontSize: 22, fontWeight: 700 }),
+                                compareAt: texto({ fontSize: 14, color: GRIS, textDecoration: 'line-through' }),
+                                label: etiqueta, labelText: '-25%',
+                                buyButton: junto(texto({ fontSize: 12, fontWeight: 600, letterSpacing: 1.6, textTransform: 'uppercase', color: '#ffffff', textAlign: 'center', lineHeight: 12 }), caja({ backgroundColor: NEGRO, borderRadius: 999, padding: [0, 20, 0, 20], height: 44 })),
+                                buyButtonText: 'Agregar al carrito',
+                                variantChip: junto(texto({ fontSize: 12, fontWeight: 500, textAlign: 'center', lineHeight: 12 }), caja({ backgroundColor: '#ffffff', borderColor: LINEA, borderWidth: 1, borderRadius: 999, padding: [0, 11, 0, 11], height: 34 })),
+                                variantSelect: junto(texto({ fontSize: 13, fontWeight: 500 }), caja({ backgroundColor: '#ffffff', borderColor: LINEA, borderWidth: 1, borderRadius: 999, height: 38 })),
+                                quantity: null,
+                                gaps: { titleToPrice: 10, priceToButton: 20 }
+                            },
+                            widgets: {
+                                installments: w.installments ? junto(w.installments, { style: texto({ fontSize: 12, fontWeight: 500, color: '#6b6b6b' }) }) : null,
+                                paymentDiscount: w.paymentDiscount ? junto(w.paymentDiscount, { percent: descuentoReal(), method: w.paymentDiscount.method || 'transferencia', style: texto({ fontSize: 12, fontWeight: 600, color: ROJO }) }) : null,
+                                freeShipping: w.freeShipping || null
+                            }
+                        }
+                    };
+                }
+                // Recorre la respuesta: diseño, descuento y texto del botón, estén donde estén
+                function retocar(o, prof) {
                     if (!o || typeof o !== 'object' || prof > 12) { return false; }
                     var cambio = false;
                     for (var k in o) {
                         if (!Object.prototype.hasOwnProperty.call(o, k)) { continue; }
                         var v = o[k];
-                        if (k === 'paymentDiscount' && v && typeof v === 'object' && typeof v.percent === 'number') {
+                        if (k === 'storeDesign' && v && v.profile && v.profile.design) {
+                            var comp = v.profile.design.components;
+                            v.profile.design = disenoSgns(comp && comp.widgets);
+                            cambio = true;
+                        } else if (k === 'paymentDiscount' && v && typeof v === 'object' && typeof v.percent === 'number') {
+                            var pct = descuentoReal();
                             if (v.percent !== pct) { v.percent = pct; cambio = true; }
-                        } else if (v && typeof v === 'object' && corregir(v, pct, prof + 1)) { cambio = true; }
+                        } else if (k === 'button' && typeof v === 'string' && /a[ñn]adir al carrito/i.test(v)) {
+                            o[k] = 'Agregar al carrito'; cambio = true;
+                        } else if (v && typeof v === 'object' && retocar(v, prof + 1)) { cambio = true; }
                     }
                     return cambio;
                 }
@@ -95,9 +159,9 @@
                     return pedido.then(function(r) {
                         if (r.status !== 200) { return r; }
                         return r.clone().text().then(function(txt) {
-                            if (txt.indexOf('paymentDiscount') === -1) { return r; }
+                            if (!/storeDesign|paymentDiscount|adir al carrito/i.test(txt)) { return r; }
                             var datos = JSON.parse(txt);
-                            if (!corregir(datos, descuentoReal(), 0)) { return r; }
+                            if (!retocar(datos, 0)) { return r; }
                             return new Response(JSON.stringify(datos), { status: r.status, statusText: r.statusText, headers: r.headers });
                         }).catch(function() { return r; });
                     });
