@@ -52,6 +52,58 @@
             })();
         </script>
         <style>html.sgns-vuelta .sgns-intro { display: none !important; }</style>
+        {# Crossup (la app que recomienda productos al agregar al carrito): su escáner leyó mal el descuento por
+           transferencia. Comparó el precio con transferencia contra el precio tachado de una prenda en oferta y le dio
+           40% en vez de 20%, y el pop-up decía "40 % off con transferencia". Las respuestas de su servidor pasan por
+           esta página antes de llegar al pop-up: acá se pisa ese porcentaje con el descuento real de Tiendanube
+           (precio vs. precio con transferencia de los productos de la página). Si Crossup lo corrige, esto no cambia nada. #}
+        <script>
+            (function() {
+                if (!window.fetch || !window.Response) { return; }
+                var fetchOriginal = window.fetch;
+                function descuentoReal() {
+                    var els = document.querySelectorAll('[data-variants]');
+                    for (var i = 0; i < els.length; i++) {
+                        try {
+                            var vs = JSON.parse(els[i].getAttribute('data-variants') || '[]');
+                            for (var j = 0; j < vs.length; j++) {
+                                var p = vs[j].price_number, t = vs[j].price_with_payment_discount_short;
+                                if (!p || !t) { continue; }
+                                var pct = Math.round(100 - parseFloat(String(t).replace(/,\d+$/, '').replace(/\D/g, '')) / p * 100);
+                                if (pct > 0 && pct < 60) { return pct; }
+                            }
+                        } catch (e) {}
+                    }
+                    return 20; // páginas sin productos (el carrito, por ejemplo)
+                }
+                function corregir(o, pct, prof) {
+                    if (!o || typeof o !== 'object' || prof > 12) { return false; }
+                    var cambio = false;
+                    for (var k in o) {
+                        if (!Object.prototype.hasOwnProperty.call(o, k)) { continue; }
+                        var v = o[k];
+                        if (k === 'paymentDiscount' && v && typeof v === 'object' && typeof v.percent === 'number') {
+                            if (v.percent !== pct) { v.percent = pct; cambio = true; }
+                        } else if (v && typeof v === 'object' && corregir(v, pct, prof + 1)) { cambio = true; }
+                    }
+                    return cambio;
+                }
+                window.fetch = function(recurso) {
+                    var pedido = fetchOriginal.apply(window, arguments);
+                    var url = typeof recurso === 'string' ? recurso : String((recurso && recurso.url) || recurso);
+                    if (url.indexOf('api.crossup.ai') === -1) { return pedido; }
+                    return pedido.then(function(r) {
+                        if (r.status !== 200) { return r; }
+                        return r.clone().text().then(function(txt) {
+                            if (txt.indexOf('paymentDiscount') === -1) { return r; }
+                            var datos = JSON.parse(txt);
+                            if (!corregir(datos, descuentoReal(), 0)) { return r; }
+                            return new Response(JSON.stringify(datos), { status: r.status, statusText: r.statusText, headers: r.headers });
+                        }).catch(function() { return r; });
+                    });
+                };
+            })();
+        </script>
         {# 0. El header viejo queda oculto hasta que header-island.js arma la barra nueva (clase sgns-island). Si el JS falla, aparece solo a los 1,2 s #}
         <script>if (location.pathname.indexOf('registroevento') === -1) { document.documentElement.classList.add('sgns-isla-espera'); }</script>
         <style>
