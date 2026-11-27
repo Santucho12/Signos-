@@ -67,9 +67,9 @@ html:not(.sgns-island-scrolled) body.sgns-drop-cat .sgns-island-logo img { filte
 /* Celular (pantalla vertical): el bloque ocupa casi todo el ancho y SALE pasa a tres filas más chicas */
 @container (max-aspect-ratio: 4/5) {
   .sgns-bf__centro { --u: 1.3cqw; top: calc(50% - 30px); }
-  .sgns-bf__sale--1 { top: 7%; translate: 0 0; }
+  .sgns-bf__sale--1 { top: 12%; translate: 0 0; }
   .sgns-bf__sale--2 { display: block; top: 50%; translate: 0 -50%; }
-  .sgns-bf__sale--3 { display: block; bottom: 7%; translate: 0 0; }
+  .sgns-bf__sale--3 { display: block; bottom: 12%; translate: 0 0; }
   #sgns-bf-portada .sgns-bf__pista span { font-size: 24cqh !important; }
       #sgns-bf-portada .sgns-bf__firma { font-size: 9px !important; letter-spacing: .16em !important; }
   #sgns-bf-portada .sgns-bf__firma--izq { left: 5cqw; }
