@@ -303,9 +303,9 @@
                 </a>
 
                 {# Botón BLACK SGNS (en lugar de Bermudas New, en el mismo lugar: a la derecha del botón DROPS). Bloqueado con candado y
-                   cuenta regresiva "Se activa en" hasta el sábado 28/11/2026 a las 00:00, la medianoche del viernes (data-drop-unlock); desde ahí lleva a la
+                   cuenta regresiva "Se activa en" hasta el viernes 27/11/2026 a las 20:00 (data-drop-unlock); desde ahí lleva a la
                    categoría del Black Friday. Usa el mismo estilo y el mismo script de contador que los botones Drop (.sgns-hero-btn--drop) #}
-                <a href="/black-friday-46sfk/" class="sgns-hero-btn sgns-hero-btn--drop sgns-hero-btn--bf is-locked" aria-disabled="true" data-drop-unlock="2026-11-28T00:00:00-03:00" data-drop-espera="Se activa en">
+                <a href="/black-friday-46sfk/" class="sgns-hero-btn sgns-hero-btn--drop sgns-hero-btn--bf is-locked" aria-disabled="true" data-drop-unlock="2026-11-27T20:00:00-03:00" data-drop-espera="Se activa en">
                     <span class="sgns-drop-lock" aria-hidden="true">
                         <svg class="sgns-drop-lock__closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="16" r="1.2" fill="currentColor" stroke="none"/></svg>
                         <svg class="sgns-drop-lock__open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 7.6-1.7"/><circle cx="12" cy="16" r="1.2" fill="currentColor" stroke="none"/></svg>
