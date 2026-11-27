@@ -329,7 +329,7 @@ html:not(#sgns) body.sgns-drop-cat:not(#sgns) .js-product-table .sgns-bolsa { ri
 html:not(#sgns):not(#sgnsb) body.sgns-drop-cat:not(#sgns):not(#sgnsb) .js-product-table .js-item-product { padding: 0 8px 26px !important; transition: translate .35s cubic-bezier(.2,.8,.2,1); }
 html:not(#sgns):not(#sgnsb) body.sgns-drop-cat:not(#sgns):not(#sgnsb) .js-product-table .js-item-product::before { left: 8px !important; right: 8px !important; top: 0 !important; bottom: 26px !important; border-radius: 16px !important; background: #141414 !important; box-shadow: inset 0 0 0 1px #2a2a2a, 0 22px 40px -22px rgba(0,0,0,.9) !important; transition: box-shadow .35s; }
 html:not(#sgns):not(#sgnsb) body.sgns-drop-cat:not(#sgns):not(#sgnsb) .js-product-table .js-item-product:hover { translate: 0 -6px; }
-html:not(#sgns):not(#sgnsb) body.sgns-drop-cat:not(#sgns):not(#sgnsb) .js-product-table .js-item-product:hover::before { box-shadow: inset 0 0 0 1.5px #E60000, 0 26px 44px -22px rgba(0,0,0,.95) !important; }
+html:not(#sgns):not(#sgnsb) body.sgns-drop-cat:not(#sgns):not(#sgnsb) .js-product-table .js-item-product:hover::before { box-shadow: inset 0 0 0 1px #3a3a3a, 0 26px 44px -22px rgba(0,0,0,.95) !important; }
 html:not(#sgns):not(#sgnsb) body.sgns-drop-cat:not(#sgns):not(#sgnsb) .js-product-table .js-item-product .item-image { margin: 0 !important; border-radius: 16px 16px 0 0 !important; overflow: hidden; }
 html:not(#sgns):not(#sgnsb) body.sgns-drop-cat:not(#sgns):not(#sgnsb) .js-product-table .item-description { position: relative; padding: 24px 20px 20px !important; }
 /* Nombre: el tema le da sangría y margen arriba; todo alineado */
