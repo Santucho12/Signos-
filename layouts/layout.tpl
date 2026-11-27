@@ -623,7 +623,7 @@
         {# ?v=AAAAMMDD en los JS propios: el CDN de la tienda guarda copias viejas de los archivos de static/ (sobre todo la
            comprimida que piden los navegadores). Al cambiar un JS, subir también este archivo con la fecha nueva en su ?v= #}
         <script>
-            window.__sgnsLenisUrl = '{{ "js/lenis.min.js" | static_url }}';
+            window.__sgnsLenisUrl = '{{ "js/lenis.min.js" | static_url }}?v=20261127';
         </script>
         <script src="{{ "js/smooth-scroll.js" | static_url }}?v=20261004f" defer></script>
         <script src="{{ "js/whatsapp-bubble.js" | static_url }}?v=20261001" defer></script>
