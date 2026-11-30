@@ -357,7 +357,7 @@
         <link rel="stylesheet" href="{{ 'css/style-async.scss' | static_url }}" media="print" onload="this.media='all'">
 
         {# Estilos del Rediseño 2026 #}
-        <link rel="stylesheet" href="{{ 'css/style-redesign.scss' | static_url }}?v=20261109f">
+        <link rel="stylesheet" href="{{ 'css/style-redesign.scss' | static_url }}?v=20261130a">
 
         <style>
             /* FIX MAESTRO: Notificación de Carrito — Aparece SOLO centrada */
@@ -762,8 +762,8 @@
         <script src="{{ "js/drop-lock.js" | static_url }}?v=20261113b" defer></script>
         {# Cyber extendido en llamas (se apaga solo al llegar la fecha de cierre que tiene adentro) #}
         <script src="{{ "js/cyber-fuego.js" | static_url }}?v=20261107a" defer></script>
-        {# Carta de oro de Prenda dorada también fuera de su categoría (inicio, búsqueda, otras categorías) #}
-        <script src="{{ "js/prenda-dorada.js" | static_url }}?v=20261113b" defer></script>
+        {# Tarjeta del Cyber también fuera de su categoría (inicio, búsqueda, otras categorías). La parte de Prenda dorada se sacó #}
+        <script src="{{ "js/prenda-dorada.js" | static_url }}?v=20261130a" defer></script>
 
         {# Fix universal: reescribe cualquier link con el dominio viejo indumentariasignos.com a ruta relativa para que nunca falle #}
         <script>

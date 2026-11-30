@@ -1,13 +1,12 @@
-/* Tarjetas especiales en toda la tienda (inicio, búsqueda, otras categorías), porque en esos listados Tiendanube
-   no dice en qué categorías está cada producto. Se consultan las categorías y se marcan las tarjetas:
-   - Cyber (CYBER SGNS): la tarjeta azul noche del Cyber (.sgns-cyber-card, style-redesign.scss), si no es dorada.
-   - Prenda dorada: la carta de oro, que cada tarjeta ya trae oculta (snipplets/grid/item.tpl, .sgns-dorada--latente).
-   Los productos con las etiquetas CYBER SGNS / PRENDA DORADA ya vienen marcados desde el servidor (snipplets/grid/item.tpl);
+/* Tarjeta del Cyber en toda la tienda (inicio, búsqueda, otras categorías), porque en esos listados Tiendanube
+   no dice en qué categorías está cada producto. Se consulta la categoría del Cyber y se marcan las tarjetas con
+   la tarjeta azul noche (.sgns-cyber-card, style-redesign.scss).
+   Los productos con la etiqueta CYBER SGNS ya vienen marcados desde el servidor (snipplets/grid/item.tpl);
    esto cubre a los que no la tienen y le saca la del Cyber a los que dejaron de estar en la categoría.
-   Las listas se guardan 10 minutos en la sesión para no pedirlas en cada página. */
+   La lista se guarda 10 minutos en la sesión para no pedirla en cada página.
+   (El archivo conserva su nombre, pero la parte de Prenda dorada, la carta de oro, se sacó: ya no se usa.) */
 (function() {
     var CYBER = '/cyber-sgns/';
-    var DORADA = '/prenda-dorada-1rdpi/';
     // Todos los productos de una categoría: se piden sus páginas de a 100 (/page/N/?results_only=true, lo mismo que
     // usa "mostrar más"; ?mpage=N devuelve siempre la primera) hasta una que venga sin productos nuevos
     function pedirIds(url, fresco, fn) {
@@ -49,29 +48,20 @@
         var info = card.querySelector('[data-store^="product-item-info-"]');
         return info ? info.getAttribute('data-store').replace('product-item-info-', '') : null;
     }
-    function aplicar(cyber, dorada, cyberCompleta) {
+    function aplicar(cyber, cyberCompleta) {
         // En la página del Cyber ya se ven todas con la tarjeta del Cyber (snipplets/drop-hero.tpl)
         var enCyber = /cyber/i.test(location.pathname);
-        // En la página de Prenda dorada todas son doradas, también las que se cargan con "mostrar más"
-        var enDorada = /dorad/i.test(location.pathname);
         document.querySelectorAll('.js-item-product').forEach(function(card) {
             var id = idDe(card);
             if (!id) { return; }
-            // La carta de oro manda siempre, también sobre el Cyber
-            var esDorada = enDorada || dorada.indexOf(id) !== -1 || !!card.querySelector('.sgns-dorada:not(.sgns-dorada--latente)');
-            var oro = card.querySelector('.sgns-dorada--latente');
-            if (oro && esDorada) { oro.classList.remove('sgns-dorada--latente'); }
-            if (cyber.indexOf(id) !== -1 && !esDorada && !enCyber) { card.classList.add('sgns-cyber-card'); }
-            // La que vino marcada por etiqueta se desmarca si es dorada o si ya no está en el Cyber (solo con la lista entera)
-            else if (card.classList.contains('sgns-cyber-card') && (esDorada || (cyberCompleta && cyber.indexOf(id) === -1))) { card.classList.remove('sgns-cyber-card'); }
+            if (cyber.indexOf(id) !== -1 && !enCyber) { card.classList.add('sgns-cyber-card'); }
+            // La que vino marcada por etiqueta se desmarca si ya no está en el Cyber (solo con la lista entera)
+            else if (card.classList.contains('sgns-cyber-card') && cyberCompleta && cyber.indexOf(id) === -1) { card.classList.remove('sgns-cyber-card'); }
         });
     }
     function revisar() {
         if (!document.querySelector('.js-item-product')) { return; }
-        // Las dos listas se piden a la vez
-        var c, d, cOk;
-        ids(CYBER, function(l, ok) { c = l; cOk = ok; if (d) { aplicar(c, d, cOk); } });
-        ids(DORADA, function(l) { d = l; if (c) { aplicar(c, d, cOk); } });
+        ids(CYBER, function(l, ok) { aplicar(l, ok); });
     }
     if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', revisar); } else { revisar(); }
     // Grillas que se cargan después (mostrar más, ordenar, filtrar)

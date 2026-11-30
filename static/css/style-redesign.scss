@@ -7829,11 +7829,6 @@ body.redesign-active.template-product .price-container .product-installments .pr
   background: #111 !important;
 }
 
-/* ÚNICO (productos de "Prenda dorada"): igual que el de descuento pero dorado */
-.redesign-active .sgns-discount-badge.sgns-badge-unico {
-  background: linear-gradient(135deg, #F3D37A 0%, #C9982E 55%, #A87A1C 100%) !important;
-  color: #1a1206 !important;
-}
 
 
 @media (max-width: 768px) {
@@ -13946,36 +13941,6 @@ html:not(#sgns) body.sgns-drop-cat:not(#sgns) .sgns-precio .sgns-precio__cuotas 
 
 
 
-/* PRENDA DORADA: carta de oro (snipplets/grid/item.tpl, .sgns-dorada). Cuando la tarjeta la trae, se esconde todo lo demás
-   de la tarjeta normal y queda solo la carta */
-.redesign-active .js-item-product:has(> .sgns-dorada:not(.sgns-dorada--latente)) > :not(.sgns-dorada) { display: none !important; }
-.redesign-active .sgns-dorada.sgns-dorada--latente { display: none !important; }
-/* En los carruseles del inicio (snipplets/carta-dorada-inicio.tpl) la carta es un elemento del carrusel: que respete el
-   ancho de tarjeta (sin min-width: 0 el nombre en una línea la estiraba) y su propio alto. El relleno va en px: en % se
-   calcula sobre el ancho de todo el carrusel y achicaba la foto */
-.redesign-active .novedades-grid-premium .nov-card.sgns-dorada { min-width: 0; align-self: flex-start; padding: 22px 22px 0; }
-@media (max-width: 767px) { .redesign-active .novedades-grid-premium .nov-card.sgns-dorada { padding: 13px 11px 0; } }
-.redesign-active .sgns-dorada { position: relative; display: block; aspect-ratio: 3 / 4.9; padding: 7% 7% 0; color: #3b2a05 !important; text-decoration: none !important;
-  clip-path: polygon(0 0, 100% 0, 100% 88%, 50% 100%, 0 88%);
-  background: radial-gradient(120% 70% at 30% 10%, #FFF3C4 0%, transparent 55%), linear-gradient(160deg, #F6DB86 0%, #E0B64F 35%, #C9982E 65%, #9E7419 100%);
-  transition: transform .3s ease, filter .3s ease; }
-.redesign-active .sgns-dorada:hover { transform: translateY(-4px); filter: brightness(1.06) drop-shadow(0 12px 18px rgba(140,100,20,.35)); }
-.redesign-active .sgns-dorada::before { content: ""; position: absolute; inset: 7px; clip-path: inherit; border: 1.5px solid rgba(255,248,210,.75); pointer-events: none; }
-.redesign-active .sgns-dorada * { font-family: 'Outfit', sans-serif !important; color: #3b2a05 !important; }
-.redesign-active .sgns-dorada__rating { position: absolute; left: 8%; top: 6%; z-index: 2; display: flex; flex-direction: column; align-items: center; line-height: 1; }
-.redesign-active .sgns-dorada__rating strong { font-size: clamp(22px, 2.4vw, 36px); font-weight: 900 !important; }
-.redesign-active .sgns-dorada__rating small { margin-top: 4px; font-size: 11px; font-weight: 800 !important; letter-spacing: .12em; }
-.redesign-active .sgns-dorada__unico { position: absolute; right: 7%; top: 6%; z-index: 2; padding: 5px 10px; border-radius: 999px; background: #3b2a05; color: #F3D37A !important; font-size: 10.5px; font-weight: 900 !important; letter-spacing: .14em; }
-.redesign-active .sgns-dorada__foto { display: block; width: 100%; margin: 3% auto 0; aspect-ratio: 1; background: #fff center 30% / cover no-repeat; border-radius: 12px; box-shadow: 0 6px 18px -8px rgba(90,60,5,.55); }
-.redesign-active .sgns-dorada__nombre { display: block; margin-top: 6%; padding-bottom: 4%; text-align: center; font-size: clamp(13px, 1.25vw, 19px); font-weight: 900 !important; letter-spacing: .05em; text-transform: uppercase; border-bottom: 1px solid rgba(59,42,5,.3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.redesign-active .sgns-dorada__stats { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; margin-top: 5%; font-size: clamp(11px, .95vw, 14px); font-weight: 600 !important; letter-spacing: .02em; }
-.redesign-active .sgns-dorada__stats b { font-weight: 900 !important; }
-@media (max-width: 767px) {
-  .redesign-active .sgns-dorada { aspect-ratio: 3 / 5.3; padding: 8% 7% 0; }
-  .redesign-active .sgns-dorada__rating small { font-size: 9px; }
-  .redesign-active .sgns-dorada__unico { font-size: 8.5px; padding: 4px 7px; }
-  .redesign-active .sgns-dorada__stats { gap: 3px 6px; font-size: 10px; }
-}
 
 
 /* Tarjeta del Cyber en TODA la tienda (.sgns-cyber-card: la pone snipplets/grid/item.tpl con la etiqueta CYBER SGNS y, si

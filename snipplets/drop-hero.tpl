@@ -298,8 +298,6 @@ html:not(#sgns) body.sgns-drop-cat:not(#sgns) .js-product-table .sgns-discount-b
 html:not(#sgns) body.sgns-drop-cat:not(#sgns) .js-product-table .js-item-product { position: relative; padding: 0 8px 20px !important; }
 html:not(#sgns) body.sgns-drop-cat:not(#sgns) .js-product-table .js-item-product::before { content: ""; position: absolute; left: 8px; right: 8px; top: 0; bottom: 20px; border-radius: 22px; background: radial-gradient(90% 70% at 50% 30%, #2a0d10 0%, #14080a 60%, #08060a 100%); box-shadow: 0 0 0 2px #E60000, 0 0 14px rgba(230,0,0,.75), inset 0 0 18px rgba(230,0,0,.22), 0 18px 40px -18px rgba(230,0,0,.8); pointer-events: none; z-index: 0; }
 html:not(#sgns) body.sgns-drop-cat:not(#sgns) .js-product-table .js-item-product > * { position: relative; z-index: 1; }
-/* Las prendas doradas van con la carta de oro, sin el fondo oscuro */
-html:not(#sgns) body.sgns-drop-cat:not(#sgns) .js-product-table .js-item-product:has(> .sgns-dorada:not(.sgns-dorada--latente))::before { display: none; }
 html:not(#sgns) body.sgns-drop-cat:not(#sgns) .js-product-table .js-item-product .item-image { margin: 10px 10px 0 !important; border-radius: 14px !important; overflow: hidden; }
 html:not(#sgns) body.sgns-drop-cat:not(#sgns) .js-product-table .item-description { padding: 4px 18px 18px !important; }
 html:not(#sgns) body.sgns-drop-cat:not(#sgns) .js-product-table .item-name.nov-card__name, html:not(#sgns) body.sgns-drop-cat:not(#sgns) .js-product-table .item-product:hover .item-name.nov-card__name { color: #fff !important; }

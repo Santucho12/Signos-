@@ -302,19 +302,53 @@
                     </span>
                 </a>
 
-                {# Botón BLACK SGNS (en lugar de Bermudas New, en el mismo lugar: a la derecha del botón DROPS). Bloqueado con candado y
-                   cuenta regresiva "Se activa en" hasta el viernes 27/11/2026 a las 20:00 (data-drop-unlock); desde ahí lleva a la
-                   categoría del Black Friday. Usa el mismo estilo y el mismo script de contador que los botones Drop (.sgns-hero-btn--drop) #}
-                <a href="/black-friday-46sfk/" class="sgns-hero-btn sgns-hero-btn--drop sgns-hero-btn--bf is-locked" aria-disabled="true" data-drop-unlock="2026-11-27T20:00:00-03:00" data-drop-espera="Se activa en">
-                    <span class="sgns-drop-lock" aria-hidden="true">
-                        <svg class="sgns-drop-lock__closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="16" r="1.2" fill="currentColor" stroke="none"/></svg>
-                        <svg class="sgns-drop-lock__open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 7.6-1.7"/><circle cx="12" cy="16" r="1.2" fill="currentColor" stroke="none"/></svg>
-                    </span>
-                    <span class="sgns-drop-txt">
-                        <span class="sgns-drop-top"><b>BLACK SGNS</b><span class="sgns-drop-label"><i></i><span class="js-drop-label">Se desbloquea en</span></span></span>
-                        <em class="js-drop-count sgns-drop-count"><svg class="sgns-drop-crono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.6 1.6M9.5 2.5h5M12 2.5v3.5M19 6l1.4-1.4"/></svg><span><i>--</i><u>d</u></span><span><i>--</i><u>h</u></span><span><i>--</i><u>m</u></span><span><i>--</i><u>s</u></span></em>
-                    </span>
-                </a>
+                {# Botón PROMOCIONES NAVIDAD (en lugar de BLACK SGNS, en el mismo lugar: a la derecha del botón DROPS). Lleva a la
+                   categoría de Tiendanube que tenga "navidad" en el nombre y abre un desplegable con sus subcategorías: en la compu
+                   al pasar el mouse; en el celular con el primer toque (el segundo toque, o "Ver todas las promos", entra a la
+                   categoría). Las subcategorías salen de Tiendanube: si se agrega o se saca una, el desplegable cambia solo.
+                   Si la categoría no existe, el botón no se muestra #}
+                {% set navidad = null %}
+                {% for cat in categories %}{% if not navidad and 'navidad' in cat.name | lower %}{% set navidad = cat %}{% endif %}{% endfor %}
+                {% if navidad %}
+                <div class="sgns-hero-navidad js-navidad">
+                    <a href="{{ navidad.url }}" class="sgns-hero-btn sgns-hero-navidad__btn js-navidad-btn"{% if navidad.subcategories %} aria-haspopup="true" aria-expanded="false" aria-controls="sgns-navidad-menu"{% endif %}>
+                        <span class="sgns-navidad-txt"><b>Promociones</b><small>Navidad</small></span>
+                        {% if navidad.subcategories %}<svg class="sgns-navidad-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>{% endif %}
+                    </a>
+                    {% if navidad.subcategories %}
+                    <div class="sgns-navidad-menu" id="sgns-navidad-menu">
+                        <ul class="sgns-navidad-menu__lista">
+                            {% for sub in navidad.subcategories %}
+                            <li><a href="{{ sub.url }}">{{ sub.name }}</a></li>
+                            {% endfor %}
+                            <li class="sgns-navidad-menu__todo"><a href="{{ navidad.url }}">Ver todas las promos</a></li>
+                        </ul>
+                    </div>
+                    {% endif %}
+                </div>
+                <script>
+                (function() {
+                    var caja = document.querySelector(".js-navidad");
+                    var boton = caja && caja.querySelector(".js-navidad-btn");
+                    if (!boton || !caja.querySelector(".sgns-navidad-menu")) { return; }
+                    // Sin mouse (celular, tablet): el primer toque abre el desplegable; con él abierto, el botón entra a la categoría
+                    var sinMouse = window.matchMedia("(hover: none)");
+                    function abrir(v) {
+                        caja.classList.toggle("is-open", v);
+                        boton.setAttribute("aria-expanded", v ? "true" : "false");
+                    }
+                    boton.addEventListener("click", function(e) {
+                        if (sinMouse.matches && !caja.classList.contains("is-open")) { e.preventDefault(); abrir(true); }
+                    });
+                    // Con mouse: se abre al pasar por encima (también por CSS) y se cierra al salir
+                    caja.addEventListener("mouseenter", function() { if (!sinMouse.matches) { abrir(true); } });
+                    caja.addEventListener("mouseleave", function() { if (!sinMouse.matches) { abrir(false); } });
+                    // Tocar o hacer clic afuera, o Escape, lo cierra
+                    document.addEventListener("click", function(e) { if (!caja.contains(e.target)) { abrir(false); } });
+                    document.addEventListener("keydown", function(e) { if (e.key === "Escape") { abrir(false); } });
+                })();
+                </script>
+                {% endif %}
 
             </div>
 
@@ -490,11 +524,45 @@
                vuelve a aparecer en el mismo lugar que tenía el Cyber */
             .redesign-active .sgns-hero-botones:not(.sgns-cyber-fin) > .sgns-hero-promos, .redesign-active .sgns-hero-botones:not(.sgns-cyber-fin) > .sgns-hero-btn--linea { display: none !important; }
             .redesign-active .sgns-hero-botones.sgns-cyber-fin > .sgns-hero-promos, .redesign-active .sgns-hero-botones.sgns-cyber-fin > .sgns-hero-btn--linea { grid-column: 2; grid-row: 1; }
-            /* BLACK SGNS: en el lugar que tenía Bermudas New, a la derecha del botón DROPS (le gana a la regla de los Drop, que van
-               a la columna 1). "BLACK SGNS" es más largo que "Drop 01": el texto arranca más a la izquierda, como el del Cyber */
-            .redesign-active .sgns-hero-botones > .sgns-hero-btn--drop.sgns-hero-btn--bf { grid-column: 2; grid-row: 1; }
-            .redesign-active .sgns-hero-btn--bf { padding-left: 28px !important; }
-            @media (max-width: 767px) { .redesign-active .sgns-hero-btn--bf { padding-left: 20px !important; } }
+            /* PROMOCIONES NAVIDAD: a la derecha del botón DROPS, mismo tamaño y mismo pill oscuro. "Promociones" en blanco y
+               "Navidad" en rojo debajo, con una flecha que gira cuando el desplegable está abierto */
+            .redesign-active .sgns-hero-botones > .sgns-hero-navidad { grid-column: 2; grid-row: 1; position: relative; z-index: 20; display: flex; box-sizing: border-box; width: 254px !important; min-width: 254px !important; max-width: 254px !important; flex: 0 0 254px !important; }
+            .redesign-active .sgns-hero-navidad__btn { position: relative; width: 100% !important; min-width: 100% !important; max-width: 100% !important; flex: 1 1 100% !important; display: flex !important; align-items: center; justify-content: center !important; gap: 12px; padding: 0 18px !important; color: #fff !important; text-decoration: none !important; -webkit-tap-highlight-color: transparent;
+                background: linear-gradient(180deg, #262626 0%, #0d0d0d 100%) !important; border: 0 !important; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: 0 14px 32px -10px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.08); }
+            .redesign-active .sgns-hero-navidad__btn::before, .redesign-active .sgns-hero-navidad__btn::after { display: none !important; }
+            .redesign-active .sgns-hero-navidad__btn:hover, .redesign-active .sgns-hero-navidad__btn:focus, .redesign-active .sgns-hero-navidad__btn:active { opacity: 1 !important; outline: none; }
+            .redesign-active .sgns-hero-navidad__btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+            .sgns-navidad-txt { display: flex; flex-direction: column; align-items: center; gap: 5px; line-height: 1; }
+            .redesign-active .sgns-navidad-txt b { font-size: 12.5px; font-weight: 700 !important; letter-spacing: .18em; text-transform: uppercase; color: #fff; }
+            .redesign-active .sgns-navidad-txt small { font-size: 10px; font-weight: 700 !important; letter-spacing: .26em; text-transform: uppercase; color: #E60000; text-shadow: 0 0 10px rgba(230,0,0,.45); }
+            .sgns-navidad-flecha { flex: none; width: 15px; height: 15px; color: rgba(255,255,255,.8); transition: transform .3s ease; }
+            .sgns-hero-navidad.is-open .sgns-navidad-flecha { transform: rotate(180deg); }
+            /* El desplegable: panel negro debajo del botón. Arranca pegado al botón (el relleno de arriba es transparente) para
+               que el mouse no lo pierda al bajar */
+            .sgns-navidad-menu { position: absolute; top: 100%; left: 50%; z-index: 30; min-width: 100%; padding-top: 10px; box-sizing: border-box; opacity: 0; visibility: hidden; transform: translate(-50%, -6px); transition: opacity .22s ease, transform .22s ease, visibility 0s linear .22s; }
+            .sgns-hero-navidad.is-open .sgns-navidad-menu, .sgns-hero-navidad:focus-within .sgns-navidad-menu { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition-delay: 0s; }
+            @media (hover: hover) { .sgns-hero-navidad:hover .sgns-navidad-menu { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition-delay: 0s; } .sgns-hero-navidad:hover .sgns-navidad-flecha { transform: rotate(180deg); } }
+            .sgns-navidad-menu__lista { list-style: none; margin: 0; padding: 8px; border-radius: 22px; background: #111214; border: 1px solid rgba(255,255,255,.14); box-shadow: 0 24px 50px -18px rgba(0,0,0,.85); font-family: 'Outfit', sans-serif; text-align: left; }
+            .sgns-navidad-menu__lista li { margin: 0; padding: 0; }
+            .sgns-navidad-menu__lista a { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 16px; border-radius: 14px; color: #fff !important; text-decoration: none !important; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; transition: background-color .2s ease; -webkit-tap-highlight-color: transparent; }
+            .sgns-navidad-menu__lista a::after { content: "\2192"; font-size: 15px; letter-spacing: 0; color: rgba(255,255,255,.45); transition: transform .2s ease, color .2s ease; }
+            .sgns-navidad-menu__lista a:hover, .sgns-navidad-menu__lista a:focus-visible { background: rgba(255,255,255,.08); outline: none; }
+            .sgns-navidad-menu__lista a:hover::after { transform: translateX(3px); color: #fff; }
+            .sgns-navidad-menu__todo { margin-top: 6px !important; padding-top: 6px !important; border-top: 1px solid rgba(255,255,255,.1); }
+            .sgns-navidad-menu__lista .sgns-navidad-menu__todo a { color: #E60000 !important; }
+            .sgns-navidad-menu__lista .sgns-navidad-menu__todo a::after { color: #E60000; }
+            @media (max-width: 767px) {
+                .redesign-active .sgns-hero-botones > .sgns-hero-navidad { width: min(43vw, 176px) !important; min-width: min(43vw, 176px) !important; max-width: min(43vw, 176px) !important; flex: 0 0 min(43vw, 176px) !important; }
+                .redesign-active .sgns-hero-navidad__btn { gap: 8px; padding: 0 10px !important; }
+                .redesign-active .sgns-navidad-txt b { font-size: 11px; letter-spacing: .14em; }
+                .redesign-active .sgns-navidad-txt small { font-size: 8.5px; letter-spacing: .24em; }
+                .sgns-navidad-flecha { width: 13px; height: 13px; }
+                /* En el celular el botón está a la derecha: el desplegable se alinea a su borde derecho para no salirse de la pantalla */
+                .sgns-navidad-menu { left: auto; right: 0; transform: translateY(-6px); }
+                .sgns-hero-navidad.is-open .sgns-navidad-menu, .sgns-hero-navidad:focus-within .sgns-navidad-menu { transform: none; }
+                .sgns-navidad-menu__lista { border-radius: 18px; padding: 6px; }
+                .sgns-navidad-menu__lista a { padding: 12px 13px; font-size: 11px; letter-spacing: .1em; }
+            }
             /* Botón DROPS a la izquierda de Promociones: mismo tamaño que los botones, oscuro, con el número de Drops en
                una pastilla blanca. Mientras el Drop nuevo está bloqueado late en rojo y el punto rojo titila (también con las
                animaciones de Windows apagadas: es pedido) */
@@ -704,12 +772,6 @@
                 <div class="novedades-grid-premium js-novedades-grid">
                     {% set raw_novedades = sections.new.products | default(sections.primary.products) | default(sections.featured.products) %}
                     {% for product in raw_novedades %}
-                    {# PRENDA DORADA (etiqueta o "GOLD EDITION" en el nombre): la carta de oro en lugar de la tarjeta, como en toda la tienda #}
-                    {% set nov_dorada = 'gold edition' in product.name | lower %}
-                    {% if product.tags is defined and product.tags %}{% for _tag in (product.tags is iterable ? product.tags : product.tags | split(',')) %}{% if _tag | trim | lower == 'prenda dorada' %}{% set nov_dorada = true %}{% endif %}{% endfor %}{% endif %}
-                    {% if nov_dorada %}
-                        {% include 'snipplets/carta-dorada-inicio.tpl' with { nov_delay: loop.index0 * 100 + 100 } %}
-                    {% else %}
                     {# Card de producto: foto + 2da foto en hover, precio de lista tachado, % y precio con transferencia en rojo, cuotas sin interés #}
                     {% set transfer_pct = settings.payment_discount_price and product.maxPaymentDiscount and product.maxPaymentDiscount.value > 0 ? product.maxPaymentDiscount.value : 0 %}
                     {% set max_free_installments = product.show_installments and product.get_max_installments(false) ? product.get_max_installments(false).installment : 1 %}
@@ -757,7 +819,6 @@
                             {% endif %}
                         </div>
                     </a>
-                    {% endif %}
                     {% endfor %}
                 </div>
 
@@ -769,12 +830,6 @@
             <div class="novedades-carousel-wrapper" style="position: relative;">
                 <div class="novedades-grid-premium js-offers-grid">
                     {% for product in sections.sale.products %}
-                    {# PRENDA DORADA (etiqueta o "GOLD EDITION" en el nombre): la carta de oro en lugar de la tarjeta, como en toda la tienda #}
-                    {% set nov_dorada = 'gold edition' in product.name | lower %}
-                    {% if product.tags is defined and product.tags %}{% for _tag in (product.tags is iterable ? product.tags : product.tags | split(',')) %}{% if _tag | trim | lower == 'prenda dorada' %}{% set nov_dorada = true %}{% endif %}{% endfor %}{% endif %}
-                    {% if nov_dorada %}
-                        {% include 'snipplets/carta-dorada-inicio.tpl' with { nov_delay: loop.index0 * 100 + 100 } %}
-                    {% else %}
                     {# Card de producto: foto + 2da foto en hover, precio de lista tachado, % y precio con transferencia en rojo, cuotas sin interés #}
                     {% set transfer_pct = settings.payment_discount_price and product.maxPaymentDiscount and product.maxPaymentDiscount.value > 0 ? product.maxPaymentDiscount.value : 0 %}
                     {% set max_free_installments = product.show_installments and product.get_max_installments(false) ? product.get_max_installments(false).installment : 1 %}
@@ -821,7 +876,6 @@
                             {% endif %}
                         </div>
                     </a>
-                    {% endif %}
                     {% endfor %}
                 </div>
 
