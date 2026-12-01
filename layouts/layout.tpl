@@ -357,7 +357,7 @@
         <link rel="stylesheet" href="{{ 'css/style-async.scss' | static_url }}" media="print" onload="this.media='all'">
 
         {# Estilos del Rediseño 2026 #}
-        <link rel="stylesheet" href="{{ 'css/style-redesign.scss' | static_url }}?v=20261130a">
+        <link rel="stylesheet" href="{{ 'css/style-redesign.scss' | static_url }}?v=20261201e">
 
         <style>
             /* FIX MAESTRO: Notificación de Carrito — Aparece SOLO centrada */
@@ -745,7 +745,7 @@
         <script src="{{ "js/whatsapp-bubble.js" | static_url }}?v=20261001" defer></script>
         <script src="{{ "js/combo-traduccion.js" | static_url }}?v=20261023" defer></script>
         {% if template == 'product' %}
-            <script src="{{ "js/combo-look.js" | static_url }}?v=20261024d" defer></script>
+            <script src="{{ "js/combo-look.js" | static_url }}?v=20261201e" defer></script>
         {% endif %}
         {% if template == 'home' %}
             {# Intro cinematográfica del inicio #}

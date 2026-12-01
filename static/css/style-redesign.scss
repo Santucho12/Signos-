@@ -13362,6 +13362,512 @@ html body.sgns-drop-cat .js-category-controls ~ .container-fluid .js-remove-all-
   box-shadow: none !important;
 }
 
+/* ARMÁ TU COMBO (kit de la app huapps donde el cliente elige 1 de cada grupo, ej. COMBO NAVIDAD).
+   combo-look.js le pone .sgns-kit-elegir al recuadro, numera los pasos (data-paso), agrega la foto
+   del elegido (.sgns-kit-foto), el contador "1 de 3 elegidos" y .sgns-kit-completo cuando están todos. */
+.huapps-kit-group.sgns-kit-elegir {
+  padding: 20px !important;
+  gap: 14px !important;
+  border-color: #e3e3e0 !important;
+  border-radius: 18px !important;
+}
+.sgns-kit-elegir .sgns-combo-titulo {
+  font-size: 19px !important;
+  font-weight: 700 !important;
+  letter-spacing: 1px !important;
+}
+.sgns-kit-elegir .sgns-combo-ahorro.sgns-kit-progreso {
+  background: #f1f1ef;
+  color: #0b0b0b !important;
+  padding: 6px 12px;
+  font-size: 10px;
+  letter-spacing: 1.4px;
+}
+.sgns-kit-elegir.sgns-kit-completo .sgns-combo-ahorro.sgns-kit-progreso {
+  background: #E60000;
+  color: #fff !important;
+}
+.sgns-kit-elegir .huapps-kit-group-products {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  width: 100% !important;
+  gap: 10px !important;
+}
+.sgns-kit-elegir .huapps-kit-sub-group:not(.is-open) + .huapps-kit-sub-group-super-mask {
+  display: none !important;
+}
+/* Cada paso: fila alta con número (o foto del elegido), título y flecha */
+.sgns-kit-elegir .huapps-kit-sub-group {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  height: 76px !important;
+  border: 1px solid #e3e3e0 !important;
+  border-radius: 14px !important;
+  background: #fff !important;
+  transition: border-color .25s ease, box-shadow .25s ease, background .25s ease !important;
+}
+.sgns-kit-elegir .huapps-kit-sub-group:hover {
+  border-color: #0b0b0b !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .07);
+}
+.sgns-kit-elegir .huapps-kit-sub-group.product-selected {
+  border-color: #0b0b0b !important;
+  background: #fafaf9 !important;
+}
+.sgns-kit-elegir .huapps-kit-sub-group::before {
+  content: attr(data-paso);
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  z-index: 4;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0b0b0b;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700 !important;
+  pointer-events: none;
+}
+.sgns-kit-elegir .huapps-kit-sub-group.product-selected::before {
+  content: "";
+  left: auto;
+  right: 46px;
+  width: 22px;
+  height: 22px;
+  background: #E60000 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px no-repeat;
+}
+.sgns-kit-elegir .sgns-kit-foto {
+  position: absolute;
+  left: 10px;
+  top: 8px;
+  bottom: 8px;
+  z-index: 4;
+  width: 46px;
+  border-radius: 9px;
+  background: #f1f1ef center / cover no-repeat;
+  display: none;
+  pointer-events: none;
+}
+.sgns-kit-elegir .huapps-kit-sub-group.product-selected .sgns-kit-foto {
+  display: block;
+}
+.sgns-kit-elegir .huapps-kit-sub-group-label {
+  display: flex !important;
+  align-items: center;
+  padding: 0 44px 0 64px !important;
+  font-size: 13px !important;
+  line-height: 1.2 !important;
+  font-weight: 700 !important;
+  letter-spacing: 1.6px !important;
+  color: #0b0b0b !important;
+}
+.sgns-kit-elegir .huapps-kit-sub-group-label::after {
+  right: 20px !important;
+}
+.sgns-kit-elegir .huapps-kit-sub-group.product-selected .huapps-kit-sub-group-label {
+  align-items: flex-start;
+  padding-top: 18px !important;
+  font-size: 9.5px !important;
+  line-height: 1 !important;
+  letter-spacing: 1.8px !important;
+  color: #8a8a8a !important;
+}
+.sgns-kit-elegir .huapps-kit-sub-group-selected {
+  padding: 34px 78px 0 70px !important;
+  font-size: 13px !important;
+  line-height: 1.3 !important;
+  font-weight: 600 !important;
+  color: #0b0b0b;
+}
+/* Lista de opciones que abre cada paso */
+.sgns-kit-elegir .huapps-kit-sub-group.is-open {
+  border-color: #0b0b0b !important;
+}
+.sgns-kit-elegir .huapps-kit-sub-group-products {
+  margin-top: 8px !important;
+  padding: 8px !important;
+  border: 0 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .25), 0 0 0 1px rgba(0, 0, 0, .06) !important;
+}
+.sgns-kit-elegir .huapps-kit-sub-group.is-open .huapps-kit-sub-group-products {
+  max-height: 440px !important;
+}
+.sgns-kit-elegir .huapps-kit-sub-group-products .js-huapps-buy-together-get-product {
+  border: 1px solid transparent !important;
+  border-radius: 12px !important;
+  background: none !important;
+}
+.sgns-kit-elegir .huapps-kit-sub-group-products .js-huapps-buy-together-get-product.is-checked {
+  border-color: #0b0b0b !important;
+  background: #fafaf9 !important;
+}
+.sgns-kit-elegir .huapps-kit-sub-group-products .huapps-kit-group-item-border {
+  display: grid !important;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px !important;
+  border-radius: 12px;
+}
+.sgns-kit-elegir .huapps-kit-sub-group-products .huapps-kit-group-item-border:hover {
+  background: #f6f6f4 !important;
+}
+.sgns-kit-elegir .huapps-kit-sub-group-products .huapps-kit-group-item-info-flex {
+  grid-column: 1;
+  grid-row: 1;
+  width: auto !important;
+  align-items: center !important;
+}
+.sgns-kit-elegir .huapps-kit-sub-group-products .huapps-kit-group-item-info-flex .huapps-kit-group-item-info-flex-img {
+  flex: 0 0 64px !important;
+  width: 64px !important;
+  max-width: 64px !important;
+}
+.sgns-kit-elegir .huapps-kit-sub-group-products .huapps-kit-group-item-info-flex-img img.huapps-buy-together-item-image {
+  width: 64px !important;
+  height: 80px !important;
+  max-height: 80px !important;
+  border-radius: 10px;
+}
+.sgns-kit-elegir .huapps-kit-sub-group-products .huapps-kit-group-item-name,
+.sgns-kit-elegir .huapps-kit-sub-group-products .huapps-kit-group-item-name a {
+  font-size: 12.5px !important;
+  line-height: 1.3 !important;
+  font-weight: 600 !important;
+  margin: 0 0 2px !important;
+}
+.sgns-kit-elegir .huapps-kit-sub-group-products .huapps-kit-group-item-prices {
+  display: none !important;
+}
+.sgns-kit-elegir .huapps-kit-sub-group-products .huapps-kit-group-item-variations {
+  margin: 8px 0 0 !important;
+}
+/* Botón "Elegir" (la app lo trae como un "+" verde; el estilo de combos fijos lo ocultaba) */
+.sgns-kit-elegir .huapps-kit-sub-group-products .huapps-kit-group-item-enabled-option {
+  display: block !important;
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0 !important;
+}
+.sgns-kit-elegir .huapps-kit-sub-group-products .huapps-kit-group-item-enabled-option .huapps-buy-together-item-choice-checkbox-label {
+  width: auto !important;
+  height: 38px !important;
+  padding: 0 18px !important;
+  border-radius: 999px !important;
+  background: #0b0b0b !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background .25s ease;
+}
+.sgns-kit-elegir .huapps-kit-sub-group-products .huapps-kit-group-item-enabled-option .huapps-buy-together-item-choice-checkbox-label::before {
+  content: "Elegir" !important;
+  font-size: 11px !important;
+  line-height: 1 !important;
+  letter-spacing: 1.6px;
+  font-weight: 700 !important;
+  color: #fff !important;
+}
+.sgns-kit-elegir .huapps-kit-sub-group-products .huapps-kit-group-item-enabled-option .huapps-buy-together-item-choice-checkbox-label:hover {
+  background: #E60000 !important;
+}
+.sgns-kit-elegir .huapps-kit-sub-group .is-checked .huapps-buy-together-item-choice-checkbox-label {
+  background: #E60000 !important;
+}
+.sgns-kit-elegir .huapps-kit-sub-group .is-checked .huapps-buy-together-item-choice-checkbox-label::before {
+  content: "Elegido" !important;
+}
+.sgns-kit-elegir .huapps-buy-together-item-no-stock {
+  font-size: 10px;
+  letter-spacing: 1.4px;
+  color: #8a8a8a;
+}
+/* Aviso: gris y amable; se va cuando el combo está completo */
+.sgns-kit-elegir .huapps-kit-group-rules-alert,
+.sgns-kit-elegir .huapps-kit-group-rules-alert.is-warning {
+  margin: 0 !important;
+  padding: 12px 14px !important;
+  border: 0 !important;
+  border-radius: 12px !important;
+  background: #f6f6f4 !important;
+  color: #555 !important;
+  font-size: 11px !important;
+  letter-spacing: 1.2px;
+  text-align: center;
+}
+.sgns-kit-elegir .huapps-kit-group-rules-alert-warning {
+  display: none !important;
+}
+.sgns-kit-elegir.sgns-kit-completo .huapps-kit-group-rules-alert {
+  display: none !important;
+}
+/* Botón: apagado hasta completar; completo, en rojo con el precio */
+.redesign-active .template-product .sgns-kit-elegir .huapps-kit-group-actions-cta {
+  height: 54px !important;
+  margin-top: 2px !important;
+  transition: background .25s ease, border-color .25s ease, opacity .25s ease;
+}
+.redesign-active .template-product .sgns-kit-elegir.sgns-kit-completo .huapps-kit-group-actions-cta,
+.redesign-active .template-product .sgns-kit-elegir.sgns-kit-completo .huapps-kit-group-actions-cta:hover,
+.redesign-active .template-product .sgns-kit-elegir.sgns-kit-completo .huapps-kit-group-actions-cta:focus {
+  background: #E60000 !important;
+  border-color: #E60000 !important;
+}
+/* Compu: la lista se despliega dentro de la página (acordeón, sin scroll propio ni fondo borroso)
+   en 2 columnas, así la rueda del mouse siempre mueve la página y no queda atrapada en la lista. */
+@media (min-width: 768px) {
+  .sgns-kit-elegir .huapps-kit-sub-group-super-mask {
+    display: none !important;
+  }
+  .sgns-kit-elegir .huapps-kit-sub-group.is-open {
+    height: auto !important;
+    padding-top: 76px;
+    z-index: 2 !important;
+  }
+  .sgns-kit-elegir .huapps-kit-sub-group.is-open .huapps-kit-sub-group-label,
+  .sgns-kit-elegir .huapps-kit-sub-group.is-open .huapps-kit-sub-group-selected {
+    bottom: auto !important;
+    height: 76px;
+  }
+  .sgns-kit-elegir .huapps-kit-sub-group::before {
+    top: 38px;
+  }
+  .sgns-kit-elegir .sgns-kit-foto {
+    bottom: auto;
+    height: 60px;
+  }
+  .sgns-kit-elegir .huapps-kit-sub-group.is-open .huapps-kit-sub-group-products {
+    position: static !important;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 10px !important;
+    border-top: 1px solid #ececea !important;
+    border-radius: 0 0 14px 14px !important;
+    box-shadow: none !important;
+  }
+  .sgns-kit-elegir .huapps-kit-sub-group-products .js-huapps-buy-together-get-product,
+  .sgns-kit-elegir .huapps-kit-sub-group-products .huapps-kit-group-item {
+    height: auto !important;
+    max-height: none !important;
+  }
+  .sgns-kit-elegir .huapps-kit-sub-group-products .huapps-kit-group-item-border {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    height: auto !important;
+    overflow: visible !important;
+  }
+  .sgns-kit-elegir .huapps-kit-sub-group-products .huapps-kit-group-item-enabled-option {
+    position: static !important;
+    inset: auto !important;
+    transform: none !important;
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .sgns-kit-elegir .huapps-kit-sub-group-products .huapps-kit-group-item-enabled-option .huapps-buy-together-item-choice-checkbox-label {
+    position: static !important;
+    width: 100% !important;
+    height: 34px !important;
+  }
+  .sgns-kit-elegir .huapps-kit-sub-group-products .huapps-kit-group-item-info-flex .huapps-kit-group-item-info-flex-img {
+    flex: 0 0 52px !important;
+    width: 52px !important;
+    max-width: 52px !important;
+  }
+  .sgns-kit-elegir .huapps-kit-sub-group-products .huapps-kit-group-item-info-flex-img img.huapps-buy-together-item-image {
+    width: 52px !important;
+    height: 65px !important;
+    max-height: 65px !important;
+  }
+  .sgns-kit-elegir .huapps-kit-sub-group-products .huapps-kit-group-item-name,
+  .sgns-kit-elegir .huapps-kit-sub-group-products .huapps-kit-group-item-name a {
+    font-size: 11.5px !important;
+  }
+  .sgns-kit-elegir .huapps-kit-sub-group-products .huapps-kit-group-item-variations {
+    margin-top: 6px !important;
+  }
+}
+/* En los kits la columna de la derecha NO queda pegada: la lista de opciones es más alta que la pantalla
+   y, pegada, lo de abajo recién aparecía al terminar las fotos de la izquierda. */
+@media (min-width: 769px) {
+  .redesign-active .template-product .section-single-product > div:last-child .sticky-product:has(.sgns-es-kit) {
+    position: relative !important;
+    top: auto !important;
+  }
+}
+/* Cada opción (compu y celular): foto + nombre + talles arriba y el botón "Elegir" abajo, a lo ancho.
+   La app ponía el botón flotando y con alto fijo, y quedaba cortado. */
+.sgns-kit-elegir .huapps-kit-sub-group-products .js-huapps-buy-together-get-product,
+.sgns-kit-elegir .huapps-kit-sub-group-products .huapps-kit-group-item {
+  height: auto !important;
+  max-height: none !important;
+}
+.sgns-kit-elegir .huapps-kit-sub-group-products .huapps-kit-group-item-border {
+  grid-template-columns: 1fr !important;
+  gap: 10px !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+.sgns-kit-elegir .huapps-kit-sub-group-products .huapps-kit-group-item-enabled-option {
+  position: static !important;
+  inset: auto !important;
+  transform: none !important;
+  grid-column: 1 !important;
+  grid-row: 2 !important;
+  margin: 0 !important;
+}
+.sgns-kit-elegir .huapps-kit-sub-group-products .huapps-kit-group-item-enabled-option .huapps-buy-together-item-choice-checkbox-label {
+  position: static !important;
+  width: 100% !important;
+  height: 38px !important;
+}
+/* Sin talle, "Elegir" se ve igual pero no marca la prenda: combo-look.js corta el clic, sacude los talles
+   y muestra el cartelito "Seleccioná talle" (.sgns-aviso). Lo mismo con "Agregar todo" si falta algún paso. */
+.sgns-aviso-ancla {
+  position: relative !important;
+}
+.sgns-aviso {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  z-index: 20;
+  transform: translate(-50%, calc(-100% + 6px));
+  padding: 9px 14px;
+  border-radius: 10px;
+  background: #E60000;
+  color: #fff !important;
+  font-size: 11px;
+  font-weight: 700 !important;
+  letter-spacing: 1.4px;
+  line-height: 1.2;
+  white-space: nowrap;
+  box-shadow: 0 10px 24px rgba(230, 0, 0, .35);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+}
+.sgns-aviso::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  margin-left: -6px;
+  border: 6px solid transparent;
+  border-top-color: #E60000;
+}
+.sgns-aviso.is-visible {
+  opacity: 1;
+  transform: translate(-50%, -100%);
+}
+.sgns-kit-elegir .sgns-falta-talle .js-huapps-variant-button-cta {
+  border-color: #E60000 !important;
+  animation: sgns-talle-aviso .45s ease 2;
+}
+@keyframes sgns-talle-aviso {
+  25% { transform: translateX(-3px); }
+  75% { transform: translateX(3px); }
+}
+/* Celular: la app abre la lista como una ventana; título fijo arriba y opciones cómodas para el dedo */
+@media (max-width: 767px) {
+  .huapps-kit-group.sgns-kit-elegir {
+    padding: 16px !important;
+  }
+  .sgns-kit-elegir .huapps-kit-sub-group {
+    height: 70px !important;
+  }
+  .sgns-kit-elegir .huapps-kit-sub-group-products {
+    inset: 7% 4% !important;
+    margin-top: 0 !important;
+    padding: 58px 10px 10px !important;
+    border-radius: 22px !important;
+  }
+  .sgns-kit-elegir .huapps-kit-sub-group.is-open .huapps-kit-sub-group-products {
+    max-height: none !important;
+    overflow: hidden auto !important;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+  }
+  /* Fondo oscuro detrás de la ventana: pantalla completa (quedaba en media pantalla, a la izquierda) */
+  .sgns-kit-elegir .huapps-kit-sub-group.is-open + .huapps-kit-sub-group-super-mask {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100vw !important;
+    max-width: none !important;
+    height: 100vh !important;
+    margin: 0 !important;
+    background: rgba(0, 0, 0, .55) !important;
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+  }
+  .sgns-kit-elegir .huapps-kit-sub-group.is-open .huapps-kit-sub-group-products {
+    padding-top: 0 !important;
+  }
+  /* Título y "×" quedan fijos arriba mientras se scrollea la lista */
+  .sgns-kit-elegir .huapps-kit-sub-group.is-open .huapps-kit-sub-group-products::before {
+    content: attr(data-sgns-titulo);
+    display: block;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    margin: 0 -10px 8px;
+    padding: 22px 18px 16px;
+    background: #fff;
+    border-bottom: 1px solid #ececea;
+    box-shadow: 0 -60px 0 #fff;
+    font-size: 12px;
+    font-weight: 700 !important;
+    letter-spacing: 2px;
+    color: #0b0b0b;
+  }
+  .sgns-kit-elegir .huapps-kit-sub-group.is-open .huapps-kit-sub-group-close {
+    position: fixed !important;
+    top: calc(7vh + 12px) !important;
+    right: calc(4vw + 12px) !important;
+    z-index: 60 !important;
+  }
+  .sgns-kit-elegir .huapps-kit-sub-group-close {
+    width: 34px !important;
+    height: 34px !important;
+    background: #0b0b0b !important;
+    border-color: #0b0b0b !important;
+    color: #fff !important;
+  }
+  .sgns-kit-elegir .huapps-kit-sub-group-products .js-huapps-buy-together-get-product {
+    margin-bottom: 6px !important;
+    border-color: #ececea !important;
+  }
+  .sgns-kit-elegir .huapps-kit-sub-group-products .huapps-kit-group-item-border {
+    padding: 12px !important;
+  }
+  .sgns-kit-elegir .huapps-kit-sub-group-products .huapps-kit-group-item-name,
+  .sgns-kit-elegir .huapps-kit-sub-group-products .huapps-kit-group-item-name a {
+    font-size: 12px !important;
+  }
+  .sgns-kit-elegir .js-huapps-variant-button-cta {
+    min-width: 38px !important;
+    height: 34px !important;
+  }
+  .sgns-kit-elegir .huapps-kit-sub-group-products .huapps-kit-group-item-enabled-option .huapps-buy-together-item-choice-checkbox-label {
+    height: 42px !important;
+  }
+}
+
 /* Conjuntos: mientras la app de combos no cargó, en vez del formulario de producto suelto va un recuadro de carga.
    combo-look.js agrega sgns-kit-sin-app si la app no aparece, y vuelve el formulario normal. */
 .js-product-form.sgns-es-kit:not(.sgns-kit-sin-app):not(:has(.js-huapps-buy-together-kit-content)) > * {

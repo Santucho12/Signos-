@@ -1019,6 +1019,123 @@
         })();
     </script>
 
+    {# COMBO NAVIDAD: invita al kit de la app Compre Junto Pro (Huapps). El precio y el tachado se leen
+       de la página del kit, así siempre coinciden con lo que cobra; si el kit deja de existir, la sección
+       no se muestra. Para ocultarla, cambiar show_combo_navidad a false. Las fotos son las de la lista
+       de abajo: si se cambian los productos del kit en la app, cambiar acá las fotos y los nombres. #}
+    {% set show_combo_navidad = true %}
+    {% if show_combo_navidad %}
+    {% set combo_url = '/productos/combo-navidad-remera-malla-perfume-9pll5/' %}
+    {% set combo_items = [
+        {'paso': 'remera', 'foto': 'https://acdn-us.mitiendanube.com/stores/946/859/products/237-d8f5753733c116604417958999142985-640-0.jpg'},
+        {'paso': 'malla', 'foto': 'https://acdn-us.mitiendanube.com/stores/946/859/products/12334-c40c65a7926857582e17952902421186-640-0.jpg'},
+        {'paso': 'perfume', 'foto': 'https://acdn-us.mitiendanube.com/stores/946/859/products/12010_2-b2df4d9ae50621298217960668666470-640-0.jpg'}
+    ] %}
+    <section class="sgns-combo" hidden>
+        <div class="container-wide">
+            <div class="social-header-split" data-redesign-animate="fadeUp">
+                <span class="social-brand-name">COMBO NAVIDAD</span>
+                <span class="social-label-name">Armalo a tu gusto y llevate los 3</span>
+            </div>
+            <a class="sgns-combo__card" href="{{ combo_url }}">
+                <div class="sgns-combo__items">
+                    {% for item in combo_items %}
+                    <div class="sgns-combo__item">
+                        <div class="sgns-combo__foto"><img src="{{ item.foto }}" alt="Elegí tu {{ item.paso }}" loading="lazy"></div>
+                        <span class="sgns-combo__paso"><b>{{ loop.index }}</b><span><span class="sgns-combo__verbo">Elegí tu </span>{{ item.paso }}</span></span>
+                    </div>
+                    {% if not loop.last %}<span class="sgns-combo__mas" aria-hidden="true">+</span>{% endif %}
+                    {% endfor %}
+                </div>
+                <div class="sgns-combo__precio">
+                    <span class="sgns-combo__etq">Precio del combo</span>
+                    <span class="sgns-combo__antes js-combo-antes"></span>
+                    <span class="sgns-combo__ahora js-combo-ahora">$60.000</span>
+                    <span class="sgns-combo__ahorro js-combo-ahorro"></span>
+                    <span class="sgns-combo__btn">Armá tu combo<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    <span class="sgns-combo__nota">Elegís talle de cada prenda</span>
+                </div>
+            </a>
+        </div>
+    </section>
+    <style>
+    /* COMBO NAVIDAD: card negra grande con brillo rojo; fotos altas con el paso encima (compu) y precio a la derecha */
+    .sgns-combo{background:#fff;position:relative;z-index:2;padding:80px 0 20px}
+    .sgns-combo__card{position:relative;display:grid;grid-template-columns:1fr 340px;align-items:stretch;gap:0;width:calc(100% - 40px);max-width:1440px;margin:0 auto;border-radius:30px;overflow:hidden;isolation:isolate;color:#fff;text-decoration:none;background:radial-gradient(700px 420px at 92% 0%,rgba(230,0,0,.22),rgba(230,0,0,0) 65%),radial-gradient(600px 380px at 0% 100%,rgba(255,255,255,.05),rgba(255,255,255,0) 70%),#0c0d0f;box-shadow:0 24px 60px rgba(0,0,0,.22),inset 0 0 0 1px rgba(255,255,255,.07);transition:transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .6s ease}
+    .sgns-combo__card:hover{transform:translateY(-6px);box-shadow:0 34px 80px rgba(0,0,0,.3),inset 0 0 0 1px rgba(255,255,255,.12)}
+    .sgns-combo__items{display:flex;align-items:center;padding:40px 0 40px 40px;min-width:0}
+    .sgns-combo__item{position:relative;flex:1;min-width:0}
+    .sgns-combo__foto{position:relative;aspect-ratio:3/4;border-radius:22px;overflow:hidden;background:#1a1b1e;box-shadow:0 12px 30px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.1)}
+    .sgns-combo__foto::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(to top,rgba(0,0,0,.88) 0%,rgba(0,0,0,.55) 18%,rgba(0,0,0,0) 42%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+    .sgns-combo__foto img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+    .sgns-combo__item:hover .sgns-combo__foto img{transform:scale(1.07)}
+    .sgns-combo__paso{position:absolute;left:18px;right:18px;bottom:18px;z-index:2;display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:2px;color:#fff;line-height:1.2}
+    .sgns-combo__paso b{flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#fff;color:#0c0d0f;font-size:12px;font-weight:700 !important;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+    /* "+" como ficha blanca que se apoya entre dos fotos */
+    .sgns-combo__mas{position:relative;z-index:3;flex:none;width:18px;height:46px;font-size:0;color:transparent}
+    .sgns-combo__mas::before{content:"+";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;color:#0c0d0f;font-size:26px;font-weight:700 !important;line-height:1;box-shadow:0 8px 22px rgba(0,0,0,.45),0 0 0 6px #0c0d0f}
+    .sgns-combo__precio{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;padding:40px 40px 40px 44px;margin:40px 0;border-left:1px solid rgba(255,255,255,.1)}
+    .sgns-combo__etq{font-size:10.5px;letter-spacing:3px;color:rgba(255,255,255,.55)}
+    .sgns-combo__antes{margin-top:6px;font-size:17px;color:rgba(255,255,255,.45);text-decoration:line-through}
+    .sgns-combo__antes:empty,.sgns-combo__ahorro:empty{display:none}
+    .sgns-combo__ahora{font-size:64px;line-height:.95;letter-spacing:-.5px;font-weight:700 !important;color:#fff}
+    .sgns-combo__ahorro{margin-top:6px;padding:7px 14px;border-radius:999px;background:#E60000;color:#fff;font-size:11px;letter-spacing:1.6px;font-weight:700 !important;box-shadow:0 8px 20px rgba(230,0,0,.35)}
+    .sgns-combo__btn{align-self:stretch;margin-top:26px;display:flex;align-items:center;justify-content:center;gap:12px;padding:19px 26px;border-radius:999px;background:#fff;color:#0c0d0f;font-size:13px;letter-spacing:2.5px;font-weight:700 !important;box-shadow:0 10px 26px rgba(0,0,0,.35);transition:background .3s ease,color .3s ease,box-shadow .3s ease}
+    .sgns-combo__btn svg{width:18px;height:18px;transition:transform .35s ease}
+    .sgns-combo__card:hover .sgns-combo__btn{background:#E60000;color:#fff;box-shadow:0 12px 30px rgba(230,0,0,.45)}
+    .sgns-combo__card:hover .sgns-combo__btn svg{transform:translateX(5px)}
+    .sgns-combo__nota{align-self:center;margin-top:4px;font-size:10px;letter-spacing:1.8px;color:rgba(255,255,255,.5)}
+    @media (max-width:1100px){
+      .sgns-combo__card{grid-template-columns:1fr 290px}
+      .sgns-combo__items{padding:30px 0 30px 30px}
+      .sgns-combo__precio{padding:30px 30px 30px 32px;margin:30px 0}
+      .sgns-combo__ahora{font-size:50px}
+      .sgns-combo__paso{left:12px;right:12px;bottom:12px;font-size:10px;letter-spacing:1.4px;gap:7px}
+    }
+    @media (max-width:900px){
+      .sgns-combo{padding:54px 0 4px}
+      .sgns-combo__card{grid-template-columns:1fr;border-radius:24px}
+      .sgns-combo__items{padding:16px 16px 0}
+      .sgns-combo__foto{border-radius:14px}
+      .sgns-combo__foto::after{background:linear-gradient(to top,rgba(0,0,0,.8) 0%,rgba(0,0,0,0) 38%)}
+      .sgns-combo__paso{left:8px;right:6px;bottom:8px;gap:6px;font-size:9.5px;letter-spacing:1px}
+      .sgns-combo__verbo{display:none}
+      .sgns-combo__paso b{width:20px;height:20px;font-size:10px}
+      .sgns-combo__mas{width:8px;height:26px}
+      .sgns-combo__mas::before{width:26px;height:26px;font-size:16px;box-shadow:0 4px 10px rgba(0,0,0,.45),0 0 0 3px #0c0d0f}
+      .sgns-combo__precio{display:grid;grid-template-columns:auto 1fr;align-items:end;column-gap:12px;row-gap:4px;margin:0;padding:20px 18px 22px;border-left:0}
+      .sgns-combo__etq{grid-column:1 / -1;grid-row:1;font-size:9px;letter-spacing:2.4px}
+      .sgns-combo__antes{grid-column:1 / -1;grid-row:2;margin:2px 0 0;font-size:13px}
+      .sgns-combo__ahora{grid-column:1;grid-row:3;font-size:42px}
+      .sgns-combo__ahorro{grid-column:2;grid-row:3;justify-self:start;margin:0 0 6px;font-size:9.5px;padding:6px 11px;white-space:nowrap}
+      .sgns-combo__btn{grid-column:1 / -1;margin-top:16px;padding:17px 20px;font-size:12px}
+      .sgns-combo__nota{grid-column:1 / -1;justify-self:center;font-size:9px}
+    }
+    </style>
+    <script>
+    (function() {
+        var seccion = document.querySelector('.sgns-combo');
+        if (!seccion) { return; }
+        var url = '{{ combo_url }}';
+        // Precio y tachado del producto kit: se leen de su página para no repetirlos acá
+        fetch(url, { credentials: 'same-origin' }).then(function(r) {
+            if (!r.ok) { throw new Error(r.status); }
+            return r.text();
+        }).then(function(html) {
+            var ahora = (html.match(/"price_short":"([^"]+)"/) || [])[1];
+            var antes = (html.match(/"compare_at_price_short":"([^"]+)"/) || [])[1];
+            var num = function(t) { return parseInt(String(t || '').replace(/[^0-9]/g, ''), 10) || 0; };
+            if (ahora) { seccion.querySelector('.js-combo-ahora').textContent = ahora; }
+            if (antes && num(antes) > num(ahora)) {
+                seccion.querySelector('.js-combo-antes').textContent = antes;
+                seccion.querySelector('.js-combo-ahorro').textContent = 'Ahorrás $' + (num(antes) - num(ahora)).toLocaleString('es-AR');
+            }
+            seccion.hidden = false;
+        }).catch(function() { /* sin kit: la sección queda oculta */ });
+    })();
+    </script>
+    {% endif %}
+
     {# LOCALES: visible. Para ocultarla, cambiar el {% if true %} de abajo por {% if false %}.
        Cada local usa static/locales/local-N.webp (foto) y static/locales/local-N.mp4 (video en hover).
        Orden: 1 Ohiggins, 2 Alsina, 3 Villa Mitre, 4 Zelarrayan, 5 Monte Hermoso. #}
